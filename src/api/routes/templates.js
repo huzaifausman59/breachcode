@@ -35,7 +35,7 @@ router.post('/', validate(templateSchema), async (req, res, next) => {
     const rules   = ruleRepo.listActiveRules();
     const analysis = analyzeTemplate(t, rules);
     const saved   = resultRepo.saveResult({ entity_type: 'template', entity_id: t.id, ...analysis });
-    templateRepo.saveIndicatorResult(t.id, JSON.stringify(analysis));
+    templateRepo.saveIndicatorResult(t.id, JSON.stringify({ ...analysis, created_at: saved.created_at }));
 
     await appendAudit({
       actorId: req.session.user.id, actorRole: req.session.user.role,
@@ -57,8 +57,8 @@ router.put('/:id', validate(templateSchema), async (req, res, next) => {
     const t       = templateRepo.updateTemplate(req.params.id, req.validated);
     const rules   = ruleRepo.listActiveRules();
     const analysis = analyzeTemplate(t, rules);
-    resultRepo.saveResult({ entity_type: 'template', entity_id: t.id, ...analysis });
-    templateRepo.saveIndicatorResult(t.id, JSON.stringify(analysis));
+    const saved   = resultRepo.saveResult({ entity_type: 'template', entity_id: t.id, ...analysis });
+    templateRepo.saveIndicatorResult(t.id, JSON.stringify({ ...analysis, created_at: saved.created_at }));
 
     await appendAudit({
       actorId: req.session.user.id, actorRole: req.session.user.role,
@@ -79,7 +79,7 @@ router.post('/:id/analyze', async (req, res, next) => {
     const rules    = ruleRepo.listActiveRules();
     const analysis = analyzeTemplate(t, rules);
     const saved    = resultRepo.saveResult({ entity_type: 'template', entity_id: t.id, ...analysis });
-    templateRepo.saveIndicatorResult(t.id, JSON.stringify(analysis));
+    templateRepo.saveIndicatorResult(t.id, JSON.stringify({ ...analysis, created_at: saved.created_at }));
     res.json({ result: saved });
   } catch (err) { next(err); }
 });

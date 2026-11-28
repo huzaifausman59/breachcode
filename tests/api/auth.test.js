@@ -121,12 +121,29 @@ test('POST /auth/logout — clears session', async () => {
     .set('Cookie', cookies)
     .set('x-csrf-token', csrfToken);
   assert.equal(logoutRes.status, 200);
+  assert.ok(
+    (logoutRes.headers['set-cookie'] || []).some(cookie => cookie.startsWith('bc.sid=;')),
+    'Logout must clear the configured session cookie',
+  );
 
   // Using the same session cookie after logout should return 401.
   const meRes = await request(app)
     .get('/api/v1/auth/me')
     .set('Cookie', cookies);
   assert.equal(meRes.status, 401);
+});
+
+test('POST /auth/logout — missing CSRF token does not destroy the session', async () => {
+  const { cookies } = await loginAs('operator', 'Operator@demo1');
+  const logoutRes = await request(app)
+    .post('/api/v1/auth/logout')
+    .set('Cookie', cookies);
+
+  assert.equal(logoutRes.status, 403);
+  const meRes = await request(app)
+    .get('/api/v1/auth/me')
+    .set('Cookie', cookies);
+  assert.equal(meRes.status, 200);
 });
 
 // ── CSRF ─────────────────────────────────────────────────────────────────────

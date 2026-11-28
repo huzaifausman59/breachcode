@@ -7,7 +7,7 @@
         if (!participants.length) {
           tbody.innerHTML = `<tr><td colspan="5">
             <div class="empty-state">
-              <h3>No participants yet</h3>
+              <h2>No participants yet</h2>
               <p>Import a CSV file with consented participants.</p>
             </div>
           </td></tr>`;

@@ -41,7 +41,7 @@
         if (campaigns.length === 0) {
           tbody.innerHTML = `<tr><td colspan="7">
             <div class="empty-state">
-              <h3>No campaigns yet</h3>
+              <h2>No campaigns yet</h2>
               <p>Create your first phishing simulation campaign to get started.</p>
               <a href="/campaigns.html" class="btn btn-primary" style="margin-top:16px">Create Campaign</a>
             </div>
@@ -71,10 +71,3 @@
 
     loadDashboard();
 
-    // Mobile menu toggle.
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      const sidebar = document.getElementById('sidebar');
-      const open = sidebar.classList.toggle('open');
-      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', open);
-    });
-  

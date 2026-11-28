@@ -18,7 +18,7 @@
       if (!lessons.length) {
         tbody.innerHTML = `<tr><td colspan="5">
           <div class="empty-state">
-            <h3>No lessons yet</h3>
+            <h2>No lessons yet</h2>
             <p>Create micro-lessons to educate participants after they click a phishing link.</p>
           </div>
         </td></tr>`;

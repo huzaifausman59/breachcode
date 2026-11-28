@@ -109,7 +109,7 @@ router.post('/logout', requireAuth, async (req, res, next) => {
     });
 
     // Clear session cookie.
-    res.clearCookie('connect.sid');
+    res.clearCookie('bc.sid');
     res.json({ message: 'Logged out successfully.' });
   });
 });

@@ -14,6 +14,7 @@ const { setupTestDb, teardownTestDb } = require('../helpers/setup');
 let app, seed;
 
 before(async () => {
+  process.env.LOGIN_MAX_ATTEMPTS = '100';
   setupTestDb('modules');
   app  = require('../../src/app').createApp();
   seed = require('../../src/repo/seed');
@@ -45,6 +46,58 @@ async function login(username, password) {
   };
 }
 
+async function createTrackedCampaign(label, phase = 'pre', preCampaignId) {
+  const { cookies, csrfToken } = await login('operator', 'Operator@demo1');
+  const templateRes = await request(app)
+    .post('/api/v1/templates')
+    .set('Cookie', cookies)
+    .set('x-csrf-token', csrfToken)
+    .send({
+      name: `${label} Template`, subject: 'Training update',
+      sender_name: 'Northwind University', sender_email: 'training@northwind-university.local',
+      html_body: '<p>Hello, please review this training update.</p>',
+    });
+  assert.equal(templateRes.status, 201);
+
+  const campaignRes = await request(app)
+    .post('/api/v1/campaigns')
+    .set('Cookie', cookies)
+    .set('x-csrf-token', csrfToken)
+    .send({
+      name: `${label} Campaign`,
+      template_id: templateRes.body.template.id,
+      phase,
+      pre_campaign_id: preCampaignId,
+      confirm: true,
+    });
+  assert.equal(campaignRes.status, 201);
+
+  const participant = require('../../src/repo/participantRepo').upsertParticipant({
+    email: `${label.toLowerCase()}@northwind-university.local`,
+    display_name: label,
+    consent_at: '2026-01-01T00:00:00.000Z',
+    consent_source: 'manual',
+  });
+  const token = require('crypto').randomBytes(16).toString('hex');
+  const recipientId = require('../../src/repo/campaignRepo').createRecipient({
+    campaign_id: campaignRes.body.campaign.id,
+    participant_id: participant.id,
+    token,
+  });
+  require('../../src/repo/campaignRepo').markRecipientSent(recipientId);
+  require('../../src/repo/eventRepo').recordEvent({
+    campaign_recipient_id: recipientId,
+    event_type: 'sent',
+  });
+
+  return {
+    cookies,
+    campaignId: campaignRes.body.campaign.id,
+    participantId: participant.id,
+    token,
+  };
+}
+
 // ── FR-1 Templates ───────────────────────────────────────────────────────────
 test('FR-1: Create template returns 201 with analysis result', async () => {
   const { cookies, csrfToken } = await login('operator', 'Operator@demo1');
@@ -62,6 +115,13 @@ test('FR-1: Create template returns 201 with analysis result', async () => {
   assert.ok(res.body.result);
   assert.ok(res.body.result.decision, 'Result must have decision');
   assert.ok(res.body.result.risk_level, 'Result must have risk_level');
+  assert.ok(res.body.result.created_at, 'Persisted analysis must expose its evaluation timestamp');
+
+  const detail = await request(app)
+    .get(`/api/v1/templates/${res.body.template.id}`)
+    .set('Cookie', cookies);
+  assert.equal(detail.status, 200);
+  assert.ok(detail.body.result.created_at, 'Template detail must expose its evaluation timestamp');
 });
 
 test('FR-1: Template analysis result has reproducibility fields', async () => {
@@ -131,6 +191,20 @@ test('FR-2: CSV import with valid file succeeds', async () => {
   assert.ok(res.body.imported >= 1);
 });
 
+test('FR-2: CSV import accepts UTF-8 BOM before the header', async () => {
+  const { cookies, csrfToken } = await login('operator', 'Operator@demo1');
+  const csv = '\uFEFFemail,display_name,consent_at,consent_source\nbom-import@northwind-university.local,Bom Import,2026-01-01T00:00:00Z,csv_import\n';
+  const res = await request(app)
+    .post('/api/v1/participants/import')
+    .set('Cookie', cookies)
+    .set('x-csrf-token', csrfToken)
+    .field('confirm', 'true')
+    .attach('file', Buffer.from(csv), { filename: 'participants-bom.csv', contentType: 'text/csv' });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.imported, 1);
+  assert.equal(res.body.skipped, 0);
+});
+
 test('FR-2: CSV import without confirm returns E_CONFIRM', async () => {
   const { cookies, csrfToken } = await login('operator', 'Operator@demo1');
   const csv = 'email,display_name,consent_at,consent_source\nbob@northwind.local,Bob,2026-01-01T00:00:00Z,csv_import\n';
@@ -187,6 +261,7 @@ test('T1: POST /t/s/:token discards body — does not echo back any credential',
   const body = JSON.stringify(res.body) + (res.text || '');
   assert.ok(!body.includes('SuperSecret123'), 'Password must never appear in response (T1)');
   assert.ok(!body.includes('victim') || res.status === 302, 'Username must not leak');
+  assert.equal(res.status, 302, 'Public landing submission must not require a CSRF header');
 });
 
 // ── FR-4 Event tracking ────────────────────────────────────────────────────────
@@ -208,6 +283,63 @@ test('T2: Opt-out endpoint responds for valid-format token', async () => {
   const res = await request(app).get(`/api/v1/t/x/${fakeToken}`);
   // With no matching token, redirects to /
   assert.ok([200, 302].includes(res.status));
+});
+
+test('T2: Valid opt-out updates participant status and date', async () => {
+  const tracked = await createTrackedCampaign('OptOut');
+  const res = await request(app).get(`/api/v1/t/x/${tracked.token}`);
+  assert.equal(res.status, 200);
+
+  const { cookies } = await login('operator', 'Operator@demo1');
+  const participants = await request(app)
+    .get('/api/v1/participants')
+    .set('Cookie', cookies);
+  assert.equal(participants.status, 200);
+  const row = participants.body.participants.find(p => p.id === tracked.participantId);
+  assert.equal(row.consent_status, 'withdrawn');
+  assert.ok(row.opt_out_at, 'Opt-out timestamp must be visible to the Participants page');
+  assert.equal((await request(app).get(`/api/v1/analytics/campaign/${tracked.campaignId}`).set('Cookie', cookies)).body.summary.opted_out, 1);
+});
+
+test('T4: Valid report link is reflected once in campaign analytics', async () => {
+  const tracked = await createTrackedCampaign('Report');
+  assert.equal((await request(app).get(`/api/v1/t/r/${tracked.token}`)).status, 200);
+  assert.equal((await request(app).get(`/api/v1/t/r/${tracked.token}`)).status, 200);
+
+  const { cookies } = await login('operator', 'Operator@demo1');
+  const analytics = await request(app)
+    .get(`/api/v1/analytics/campaign/${tracked.campaignId}`)
+    .set('Cookie', cookies);
+  assert.equal(analytics.status, 200);
+  assert.equal(analytics.body.summary.reported, 1);
+});
+
+test('FR-6: Pre/post comparison reflects a reduced click rate after training', async () => {
+  const pre = await createTrackedCampaign('Pre');
+  const post = await createTrackedCampaign('Post', 'post', pre.campaignId);
+  await request(app).get(`/api/v1/t/c/${pre.token}`);
+
+  const analytics = await request(app)
+    .get(`/api/v1/analytics/prepost/${pre.campaignId}/${post.campaignId}`)
+    .set('Cookie', post.cookies);
+  assert.equal(analytics.status, 200);
+  assert.equal(analytics.body.comparison.pre.click_rate, 100);
+  assert.equal(analytics.body.comparison.post.click_rate, 0);
+  assert.equal(analytics.body.comparison.improved, true);
+});
+
+test('FR-6: Repeated clicks by one participant count once in campaign summary', async () => {
+  const tracked = await createTrackedCampaign('RepeatedClick');
+  assert.equal((await request(app).get(`/api/v1/t/c/${tracked.token}`)).status, 302);
+  assert.equal((await request(app).get(`/api/v1/t/c/${tracked.token}`)).status, 302);
+
+  const { cookies } = await login('operator', 'Operator@demo1');
+  const analytics = await request(app)
+    .get(`/api/v1/analytics/campaign/${tracked.campaignId}`)
+    .set('Cookie', cookies);
+  assert.equal(analytics.status, 200);
+  assert.equal(analytics.body.summary.clicked, 1);
+  assert.equal(analytics.body.summary.total_sent, 1);
 });
 
 // ── FR-5 Lessons ─────────────────────────────────────────────────────────────

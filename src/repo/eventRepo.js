@@ -39,11 +39,11 @@ function summariseForCampaign(campaign_id) {
   return getDb().prepare(`
     SELECT
       COUNT(DISTINCT cr.id)                                              AS total_sent,
-      COUNT(DISTINCT CASE WHEN e.event_type='opened'    THEN e.id END)  AS opened,
-      COUNT(DISTINCT CASE WHEN e.event_type='clicked'   THEN e.id END)  AS clicked,
-      COUNT(DISTINCT CASE WHEN e.event_type='submitted' THEN e.id END)  AS submitted,
-      COUNT(DISTINCT CASE WHEN e.event_type='reported'  THEN e.id END)  AS reported,
-      COUNT(DISTINCT CASE WHEN e.event_type='opted_out' THEN e.id END)  AS opted_out
+      COUNT(DISTINCT CASE WHEN e.event_type='opened'    THEN cr.participant_id END) AS opened,
+      COUNT(DISTINCT CASE WHEN e.event_type='clicked'   THEN cr.participant_id END) AS clicked,
+      COUNT(DISTINCT CASE WHEN e.event_type='submitted' THEN cr.participant_id END) AS submitted,
+      COUNT(DISTINCT CASE WHEN e.event_type='reported'  THEN cr.participant_id END) AS reported,
+      COUNT(DISTINCT CASE WHEN e.event_type='opted_out' THEN cr.participant_id END) AS opted_out
     FROM campaign_recipients cr
     LEFT JOIN events e ON e.campaign_recipient_id = cr.id
     WHERE cr.campaign_id = ?

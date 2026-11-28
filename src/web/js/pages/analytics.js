@@ -30,7 +30,7 @@
           <td>${pct(s.submitted || 0, s.total_sent || 0)}</td>
           <td>${pct(s.reported  || 0, s.total_sent || 0)}</td>
         </tr>`;
-      }).join('') || '<tr><td colspan="7"><div class="empty-state"><h3>No campaigns yet</h3></div></td></tr>';
+      }).join('') || '<tr><td colspan="7"><div class="empty-state"><h2>No campaigns yet</h2></div></td></tr>';
     }
 
     document.getElementById('compare-btn').addEventListener('click', async () => {

@@ -69,6 +69,33 @@ async function initLayout() {
       </button>
     </div>`;
 
+  let mobileMenuButton = document.getElementById('mobile-menu-btn');
+  if (!mobileMenuButton) {
+    const header = document.querySelector('.main-header');
+    if (header) {
+      mobileMenuButton = document.createElement('button');
+      mobileMenuButton.type = 'button';
+      mobileMenuButton.id = 'mobile-menu-btn';
+      mobileMenuButton.className = 'mobile-menu-btn';
+      mobileMenuButton.setAttribute('aria-label', 'Open menu');
+      mobileMenuButton.setAttribute('aria-expanded', 'false');
+      mobileMenuButton.setAttribute('aria-controls', 'sidebar');
+      mobileMenuButton.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>';
+      const actions = header.querySelector('.main-actions');
+      (actions || header).prepend(mobileMenuButton);
+    }
+  }
+
+  if (mobileMenuButton) {
+    mobileMenuButton.addEventListener('click', () => {
+      const open = sidebar.classList.toggle('open');
+      mobileMenuButton.setAttribute('aria-expanded', String(open));
+      mobileMenuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open) sidebar.querySelector('nav a')?.focus();
+      else mobileMenuButton.focus();
+    });
+  }
+
   document.getElementById('logout-btn').addEventListener('click', async () => {
     try {
       await API.post('/auth/logout');
