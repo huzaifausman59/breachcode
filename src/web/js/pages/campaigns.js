@@ -18,7 +18,7 @@
       if (!cs.length) {
         tbody.innerHTML = `<tr><td colspan="7">
           <div class="empty-state">
-            <h3>No campaigns yet</h3>
+            <h2>No campaigns yet</h2>
             <p>Create your first campaign to send simulated phishing emails.</p>
           </div>
         </td></tr>`;

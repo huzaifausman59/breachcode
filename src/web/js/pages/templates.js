@@ -16,7 +16,7 @@
       if (templates.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6">
           <div class="empty-state">
-            <h3>No templates yet</h3>
+            <h2>No templates yet</h2>
             <p>Create your first email template to get started.</p>
           </div>
         </td></tr>`;
@@ -58,7 +58,7 @@
             <h3 style="font-size:14px;font-weight:700;margin-bottom:8px">Indicators found:</h3>
             <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
               ${result.reasons.map(r => `<li style="background:#fff8e1;border-left:3px solid #f39c12;padding:8px 12px;border-radius:0 4px 4px 0;font-size:13px">⚠️ ${esc(r)}</li>`).join('')}
-            </ul>` : '<p class="text-muted">No phishing indicators detected.</p>'}
+            </ul>` : ''}
             <p class="text-sm text-muted mt-md">Engine version: ${esc(result.engine_version)} · Evaluated: ${result.created_at ? new Date(result.created_at).toLocaleString() : '—'}</p>`;
         }
         UI.openModal('result-modal');

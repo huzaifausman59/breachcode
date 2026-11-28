@@ -114,9 +114,12 @@ function createApp() {
   app.use('/api/v1', apiRateLimiter);
 
   // ── CSRF verification for state-changing API requests ───────────────
-    // Public, token-authenticated tracking endpoints (landing form can't send a CSRF header)
-  app.use('/api/v1', (req, res, next) =>
-    req.path.startsWith('/t/') ? next() : verifyCsrf(req, res, next));
+  // Only the token-authenticated landing form submission is exempt; it discards its body.
+  app.use('/api/v1', (req, res, next) => {
+    const isLandingSubmission = req.method === 'POST' && /^\/t\/s\/[0-9a-f]{32}$/i.test(req.path);
+    if (isLandingSubmission) return next();
+    verifyCsrf(req, res, next);
+  });
 
   // ── Static files ────────────────────────────────────────────────────
   app.use(express.static(path.join(__dirname, 'web')));

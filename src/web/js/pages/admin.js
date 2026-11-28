@@ -160,7 +160,7 @@
 
         const tbody = document.getElementById('audit-tbody');
         if (!data.rows.length) {
-          tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><h3>No audit events yet</h3></div></td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><h2>No audit events yet</h2></div></td></tr>';
           return;
         }
         tbody.innerHTML = data.rows.map(r => `<tr>

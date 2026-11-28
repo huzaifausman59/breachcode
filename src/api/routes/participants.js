@@ -57,6 +57,7 @@ router.post('/import', upload.single('file'), async (req, res, next) => {
   try {
     rows = parse(req.file.buffer.toString('utf8'), {
       columns:          true,
+      bom:              true,
       skip_empty_lines: true,
       trim:             true,
       relax_quotes:     true,   // allow =CMD("x") so formula rows are skipped per-row, not whole-file
