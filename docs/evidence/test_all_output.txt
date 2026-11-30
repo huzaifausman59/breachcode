@@ -1,0 +1,2455 @@
+﻿
+> breachcoach@1.0.0 test:all
+> node --test tests/unit/config.test.js tests/unit/redact.test.js tests/unit/urgencyLanguage.test.js tests/unit/mismatchedLink.test.js tests/unit/engine.test.js tests/api/health.test.js tests/api/auth.test.js tests/api/admin.test.js tests/api/modules.test.js tests/security/rbac.test.js tests/security/audit-chain.test.js tests/security/no-credentials.test.js tests/security/upload.test.js tests/security/sqli.test.js tests/security/session.test.js tests/security/repeated.test.js tests/e2e/recovery.test.js
+
+TAP version 13
+# [2026-11-30 20:50:13.487 +0500] [32mINFO[39m (26984): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_admin_26984.db"
+# [2026-11-30 20:50:13.488 +0500] [32mINFO[39m (26984): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.499 +0500] [32mINFO[39m (26984): [36mMigrations complete[39m
+# [2026-11-30 20:50:14.811 +0500] [32mINFO[39m (26984): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:14.812 +0500] [32mINFO[39m (26984): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.333 +0500] [32mINFO[39m (26984): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:15.862 +0500] [32mINFO[39m (26984): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:16.386 +0500] [32mINFO[39m (26984): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# [2026-11-30 20:50:16.387 +0500] [32mINFO[39m (26984): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:16.387 +0500] [32mINFO[39m (26984): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:16.388 +0500] [32mINFO[39m (26984): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:16.388 +0500] [32mINFO[39m (26984): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:16.388 +0500] [32mINFO[39m (26984): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:16.389 +0500] [32mINFO[39m (26984): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:16.389 +0500] [32mINFO[39m (26984): [36mSeed complete[39m
+# [2026-11-30 20:50:16.439 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "de363240-6103-4ad0-a240-19a552387973"
+# [2026-11-30 20:50:16.483 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "30e2314b-c528-4a3c-869f-feb4355f5578"
+# [2026-11-30 20:50:17.011 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/admin/users"
+#     requestId: "dd8f589e-5b0c-40f3-8453-b42dfef83410"
+# Subtest: Admin can create a new user
+ok 1 - Admin can create a new user
+  ---
+  duration_ms: 2696.5767
+  ...
+# [2026-11-30 20:50:17.534 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "fb003f98-d0fc-4a84-a3c3-295b2ab7ff75"
+# [2026-11-30 20:50:17.562 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "6b99fce2-dc50-4e97-9307-e232aec71b3b"
+# [2026-11-30 20:50:18.006 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/admin/users"
+#     requestId: "64c75a41-588a-4e91-b6fd-bdd33ccdcc4f"
+# [2026-11-30 20:50:18.421 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/admin/users"
+#     requestId: "d700feb8-6bb7-4676-a5e4-77c59a23fcbe"
+# Subtest: Duplicate username returns E_CONFLICT
+ok 2 - Duplicate username returns E_CONFLICT
+  ---
+  duration_ms: 1362.8822
+  ...
+# [2026-11-30 20:50:18.879 +0500] [33mWARN[39m (26984): [36mUsername already exists.[39m
+#     code: "E_CONFLICT"
+#     path: "/api/v1/admin/users"
+#     requestId: "d700feb8-6bb7-4676-a5e4-77c59a23fcbe"
+# [2026-11-30 20:50:18.900 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "5ab16537-f3e9-47be-ba94-64fc31a810cd"
+# [2026-11-30 20:50:18.922 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "1a2b2af6-57a6-49a7-978d-5070128b6f32"
+# [2026-11-30 20:50:19.322 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/admin/users"
+#     requestId: "c5ea9de9-2f35-4f4b-a134-062a4f69fe87"
+# Subtest: Admin can update user role
+ok 3 - Admin can update user role
+  ---
+  duration_ms: 761.2016
+  ...
+# [2026-11-30 20:50:19.637 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "PUT"
+#     path: "/api/v1/admin/users/8282af66-8f0f-4d7e-90bb-6d6f306aaeee"
+#     requestId: "be02dabc-6181-4c7b-b082-cba70fd5128d"
+# [2026-11-30 20:50:19.665 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "a888542b-3799-4ef3-b29d-c811267b5553"
+# [2026-11-30 20:50:19.682 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "f7e1f7b6-a400-4c1f-8bb7-106bc787651f"
+# [2026-11-30 20:50:20.054 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/admin/users"
+#     requestId: "2d3ada75-0360-4ce0-9904-92c164b70f01"
+# Subtest: Update without confirm:true returns E_CONFIRM
+ok 4 - Update without confirm:true returns E_CONFIRM
+  ---
+  duration_ms: 731.5403
+  ...
+# [2026-11-30 20:50:20.353 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "PUT"
+#     path: "/api/v1/admin/users/b67d6af1-a951-436a-b8bf-5da4dd943dcb"
+#     requestId: "d5970651-7bca-4152-910c-7b80323e0bb9"
+# [2026-11-30 20:50:20.363 +0500] [33mWARN[39m (26984): [36mInput validation failed.[39m
+#     code: "E_VALIDATION"
+#     path: "/api/v1/admin/users/b67d6af1-a951-436a-b8bf-5da4dd943dcb"
+#     requestId: "d5970651-7bca-4152-910c-7b80323e0bb9"
+# [2026-11-30 20:50:20.389 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "4cdf4bac-5667-402a-9914-71eb47e6df7d"
+# [2026-11-30 20:50:20.407 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "a19e6d21-ce5e-4028-aa2e-cdd4c58a65d3"
+# Subtest: Admin cannot disable their own account
+ok 5 - Admin cannot disable their own account
+  ---
+  duration_ms: 398.1111
+  ...
+# [2026-11-30 20:50:20.738 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/auth/me"
+#     requestId: "9b9788cb-c5ad-41dc-90f5-bb42c4e71a58"
+# [2026-11-30 20:50:20.760 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "PUT"
+#     path: "/api/v1/admin/users/bcc83c5d-aaff-4923-ac27-2e00746d1bf7"
+#     requestId: "62c22894-a9f4-4183-ab89-be9677444495"
+# [2026-11-30 20:50:20.769 +0500] [33mWARN[39m (26984): [36mYou cannot disable your own account.[39m
+#     code: "E_VALIDATION"
+#     path: "/api/v1/admin/users/bcc83c5d-aaff-4923-ac27-2e00746d1bf7"
+#     requestId: "62c22894-a9f4-4183-ab89-be9677444495"
+# [2026-11-30 20:50:20.791 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "1ee5632f-6768-4290-a962-af1c48a466c2"
+# [2026-11-30 20:50:20.805 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "597027f8-0092-446b-b563-cfba37ed4dff"
+# Subtest: User list never includes password_hash (T3)
+ok 6 - User list never includes password_hash (T3)
+  ---
+  duration_ms: 324.4423
+  ...
+# [2026-11-30 20:50:21.095 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/users"
+#     requestId: "2c95787c-f29e-44db-99b0-b37ac36662f7"
+# [2026-11-30 20:50:21.112 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "43a0717a-c6f6-4f41-b75c-e4d39c5d9b4c"
+# [2026-11-30 20:50:21.125 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "3f44a44b-311d-4b75-b590-27c7d56d84d9"
+# Subtest: Update non-existent user returns 404
+ok 7 - Update non-existent user returns 404
+  ---
+  duration_ms: 205.9056
+  ...
+# [2026-11-30 20:50:21.306 +0500] [34mDEBUG[39m (26984): [36mIncoming request[39m
+#     method: "PUT"
+#     path: "/api/v1/admin/users/00000000-0000-0000-0000-000000000000"
+#     requestId: "340eb738-8109-44db-b6c5-8cd83d24ab50"
+# [2026-11-30 20:50:21.307 +0500] [33mWARN[39m (26984): [36mUser not found.[39m
+#     code: "E_NOT_FOUND"
+#     path: "/api/v1/admin/users/00000000-0000-0000-0000-000000000000"
+#     requestId: "340eb738-8109-44db-b6c5-8cd83d24ab50"
+# [2026-11-30 20:50:13.486 +0500] [32mINFO[39m (23896): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_auth_23896.db"
+# [2026-11-30 20:50:13.487 +0500] [32mINFO[39m (23896): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.498 +0500] [32mINFO[39m (23896): [36mMigrations complete[39m
+# [2026-11-30 20:50:14.814 +0500] [32mINFO[39m (23896): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:14.815 +0500] [32mINFO[39m (23896): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.361 +0500] [32mINFO[39m (23896): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:15.917 +0500] [32mINFO[39m (23896): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:16.447 +0500] [32mINFO[39m (23896): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# [2026-11-30 20:50:16.450 +0500] [32mINFO[39m (23896): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:16.451 +0500] [32mINFO[39m (23896): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:16.451 +0500] [32mINFO[39m (23896): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:16.451 +0500] [32mINFO[39m (23896): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:16.451 +0500] [32mINFO[39m (23896): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:16.452 +0500] [32mINFO[39m (23896): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:16.452 +0500] [32mINFO[39m (23896): [36mSeed complete[39m
+# [2026-11-30 20:50:16.494 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "2c647f8f-3f80-4c8e-8a8d-df7dbdcc4366"
+# [2026-11-30 20:50:16.558 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "3c717df6-f642-417c-8f44-c831f0f2b0bc"
+# Subtest: POST /auth/login ÔÇö success returns user and csrfToken
+ok 8 - POST /auth/login ÔÇö success returns user and csrfToken
+  ---
+  duration_ms: 2305.2199
+  ...
+# [2026-11-30 20:50:17.145 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "6e3af3d2-9596-4a2c-b092-578ae481de02"
+# [2026-11-30 20:50:17.170 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "4e850b2d-bfa2-4a15-a0e1-97c7211dacef"
+# Subtest: POST /auth/login ÔÇö response never contains password_hash (T3)
+ok 9 - POST /auth/login ÔÇö response never contains password_hash (T3)
+  ---
+  duration_ms: 499.6797
+  ...
+# [2026-11-30 20:50:17.651 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "e9d59ead-d2e2-41bf-8a4a-dc6377833367"
+# [2026-11-30 20:50:17.675 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "9aeae740-cb58-426d-b2cc-cc278bbfb290"
+# Subtest: POST /auth/login ÔÇö wrong password returns E_AUTH
+ok 10 - POST /auth/login ÔÇö wrong password returns E_AUTH
+  ---
+  duration_ms: 471.6129
+  ...
+# [2026-11-30 20:50:18.101 +0500] [33mWARN[39m (23896): [36mInvalid username or password.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/login"
+#     requestId: "9aeae740-cb58-426d-b2cc-cc278bbfb290"
+# [2026-11-30 20:50:18.116 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "a5768547-8046-4b76-b9c3-c39b948f39c2"
+# Subtest: POST /auth/login ÔÇö unknown username returns same E_AUTH (no enumeration)
+ok 11 - POST /auth/login ÔÇö unknown username returns same E_AUTH (no enumeration)
+  ---
+  duration_ms: 75.5978
+  ...
+# [2026-11-30 20:50:18.167 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "1952d894-a58b-4d3a-a0dd-c4860ce2f441"
+# [2026-11-30 20:50:18.176 +0500] [33mWARN[39m (23896): [36mInvalid username or password.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/login"
+#     requestId: "1952d894-a58b-4d3a-a0dd-c4860ce2f441"
+# [2026-11-30 20:50:18.193 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "3d3bb8ef-328b-4c0e-a6f1-47db1357c0dd"
+# [2026-11-30 20:50:18.230 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "b40cf02a-7b52-4a19-a496-f15b66e86d1c"
+# [2026-11-30 20:50:18.237 +0500] [33mWARN[39m (23896): [36mInput validation failed.[39m
+#     code: "E_VALIDATION"
+#     path: "/api/v1/auth/login"
+#     requestId: "b40cf02a-7b52-4a19-a496-f15b66e86d1c"
+# Subtest: POST /auth/login ÔÇö missing fields returns E_VALIDATION
+ok 12 - POST /auth/login ÔÇö missing fields returns E_VALIDATION
+  ---
+  duration_ms: 69.815
+  ...
+# [2026-11-30 20:50:18.268 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "041b99a8-ab7f-41f2-ab7a-20e88a568382"
+# [2026-11-30 20:50:18.285 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "a294a147-3a68-4dd5-b1c7-0647d1904d58"
+# Subtest: GET /auth/me ÔÇö returns user when logged in (TH5)
+ok 13 - GET /auth/me ÔÇö returns user when logged in (TH5)
+  ---
+  duration_ms: 508.2965
+  ...
+# Subtest: GET /auth/me ÔÇö returns 401 when not logged in
+ok 14 - GET /auth/me ÔÇö returns 401 when not logged in
+  ---
+  duration_ms: 31.7086
+  ...
+# [2026-11-30 20:50:18.735 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/auth/me"
+#     requestId: "5c4258d7-41e6-4e34-a83b-ebd4cd97c6e5"
+# [2026-11-30 20:50:18.775 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/auth/me"
+#     requestId: "f7f210e9-3471-4347-9903-f76b94c69160"
+# [2026-11-30 20:50:18.787 +0500] [33mWARN[39m (23896): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/me"
+#     requestId: "f7f210e9-3471-4347-9903-f76b94c69160"
+# [2026-11-30 20:50:18.811 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "6d915893-7f5d-4422-9940-81e7fc96cd7c"
+# [2026-11-30 20:50:18.833 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "c65f0b5a-2653-4cfe-a449-3f86d546ed7f"
+# [2026-11-30 20:50:19.189 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/logout"
+#     requestId: "6e78f9cf-20e9-43ba-88b8-f833933e7319"
+# [2026-11-30 20:50:19.206 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/auth/me"
+#     requestId: "f15226d8-6715-4e71-9fda-c296ce439fd6"
+# Subtest: POST /auth/logout ÔÇö clears session
+ok 15 - POST /auth/logout ÔÇö clears session
+  ---
+  duration_ms: 427.2724
+  ...
+# [2026-11-30 20:50:19.213 +0500] [33mWARN[39m (23896): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/me"
+#     requestId: "f15226d8-6715-4e71-9fda-c296ce439fd6"
+# [2026-11-30 20:50:19.233 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "94d79906-36eb-460f-b639-d68de4ffc3d9"
+# [2026-11-30 20:50:19.254 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "cf714afb-d217-4507-8f7d-b1931e3c5b3c"
+# Subtest: POST /auth/logout ÔÇö missing CSRF token does not destroy the session
+ok 16 - POST /auth/logout ÔÇö missing CSRF token does not destroy the session
+  ---
+  duration_ms: 333.8773
+  ...
+# [2026-11-30 20:50:19.510 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/logout"
+#     requestId: "d05d26b6-6402-49b5-9225-9351a80d080e"
+# [2026-11-30 20:50:19.540 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/auth/me"
+#     requestId: "296aa34e-1f11-4637-8076-4c68fb4d49d3"
+# [2026-11-30 20:50:19.572 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "d556f379-ae40-45c6-9085-9192d1f07e75"
+# Subtest: POST /auth/login ÔÇö missing CSRF token returns 403 (TH4)
+ok 17 - POST /auth/login ÔÇö missing CSRF token returns 403 (TH4)
+  ---
+  duration_ms: 31.8792
+  ...
+# [2026-11-30 20:50:19.608 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "7ef5cd71-e991-4fd2-baa7-bfbc6977ea5e"
+# [2026-11-30 20:50:19.631 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "45c98f44-c3dd-49f0-8426-ced4121b7e6e"
+# Subtest: POST /auth/login ÔÇö wrong CSRF token returns 403 (TH4)
+ok 18 - POST /auth/login ÔÇö wrong CSRF token returns 403 (TH4)
+  ---
+  duration_ms: 48.5718
+  ...
+# [2026-11-30 20:50:19.646 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "5a27ef07-feb3-4893-87c6-ada82a14ae0b"
+# [2026-11-30 20:50:19.661 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "45b7fdd8-f802-4253-a4ee-06a43dd44014"
+# [2026-11-30 20:50:19.978 +0500] [33mWARN[39m (23896): [36mInvalid username or password.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/login"
+#     requestId: "45b7fdd8-f802-4253-a4ee-06a43dd44014"
+# [2026-11-30 20:50:19.990 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "c6b85f77-cba0-4110-a7fc-0706c9c5ab38"
+# [2026-11-30 20:50:20.301 +0500] [33mWARN[39m (23896): [36mInvalid username or password.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/login"
+#     requestId: "c6b85f77-cba0-4110-a7fc-0706c9c5ab38"
+# [2026-11-30 20:50:20.320 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "b913029a-357d-4687-983c-b8f9754767c4"
+# [2026-11-30 20:50:20.642 +0500] [33mWARN[39m (23896): [36mInvalid username or password.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/login"
+#     requestId: "b913029a-357d-4687-983c-b8f9754767c4"
+# [2026-11-30 20:50:20.654 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "407e721b-9688-47db-8091-797799acb93d"
+# [2026-11-30 20:50:20.899 +0500] [33mWARN[39m (23896): [36mInvalid username or password.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/login"
+#     requestId: "407e721b-9688-47db-8091-797799acb93d"
+# [2026-11-30 20:50:20.910 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "a8b40c1d-98e9-462d-a483-c3053708d811"
+# Subtest: Account lockout after 5 failed attempts (TH9)
+ok 19 - Account lockout after 5 failed attempts (TH9)
+  ---
+  duration_ms: 1542.924
+  ...
+# [2026-11-30 20:50:21.158 +0500] [33mWARN[39m (23896): [36mInvalid username or password.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/login"
+#     requestId: "a8b40c1d-98e9-462d-a483-c3053708d811"
+# [2026-11-30 20:50:21.170 +0500] [34mDEBUG[39m (23896): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "a231fead-6dd6-4cd6-bf1c-85c58dc21a37"
+# [2026-11-30 20:50:21.175 +0500] [33mWARN[39m (23896): [36mAccount temporarily locked. Try again later.[39m
+#     code: "E_RATE_LIMIT"
+#     path: "/api/v1/auth/login"
+#     requestId: "a231fead-6dd6-4cd6-bf1c-85c58dc21a37"
+# Subtest: GET /api/v1/health returns ok
+ok 20 - GET /api/v1/health returns ok
+  ---
+  duration_ms: 113.0791
+  ...
+# Subtest: Unknown route returns 404 with E_NOT_FOUND
+ok 21 - Unknown route returns 404 with E_NOT_FOUND
+  ---
+  duration_ms: 23.4979
+  ...
+# Subtest: Migration creates all required tables
+ok 22 - Migration creates all required tables
+  ---
+  duration_ms: 1.6601
+  ...
+# Subtest: No stack traces in error responses
+ok 23 - No stack traces in error responses
+  ---
+  duration_ms: 17.7321
+  ...
+# Subtest: Response body has correct error shape
+ok 24 - Response body has correct error shape
+  ---
+  duration_ms: 15.7151
+  ...
+# Subtest: Helmet security headers are present
+ok 25 - Helmet security headers are present
+  ---
+  duration_ms: 18.485
+  ...
+# [2026-11-30 20:50:14.788 +0500] [32mINFO[39m (404): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_phase1.db"
+# [2026-11-30 20:50:14.789 +0500] [32mINFO[39m (404): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:14.792 +0500] [32mINFO[39m (404): [36mMigrations complete[39m
+# [2026-11-30 20:50:14.895 +0500] [34mDEBUG[39m (404): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "d9f5eb36-d5c3-4e76-be76-1aa944810b36"
+# [2026-11-30 20:50:14.976 +0500] [34mDEBUG[39m (404): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/this-does-not-exist"
+#     requestId: "600f40c7-addf-48b0-8380-069030fc3429"
+# [2026-11-30 20:50:14.997 +0500] [34mDEBUG[39m (404): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/no-such-route-xyz"
+#     requestId: "d3025ee0-dda6-4e0a-b564-99b8fbc7505a"
+# [2026-11-30 20:50:15.012 +0500] [34mDEBUG[39m (404): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/no-such-route-xyz"
+#     requestId: "fc4af3e0-8022-4e29-bd9a-9182cb309077"
+# [2026-11-30 20:50:15.029 +0500] [34mDEBUG[39m (404): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "1c3ed9a4-dadb-4ab0-8e76-a5f34ef54be0"
+# [2026-11-30 20:50:13.577 +0500] [32mINFO[39m (20584): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_modules_20584.db"
+# [2026-11-30 20:50:13.578 +0500] [32mINFO[39m (20584): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.588 +0500] [32mINFO[39m (20584): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.010 +0500] [32mINFO[39m (20584): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:15.011 +0500] [32mINFO[39m (20584): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.598 +0500] [32mINFO[39m (20584): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:16.137 +0500] [32mINFO[39m (20584): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:16.630 +0500] [32mINFO[39m (20584): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# [2026-11-30 20:50:16.631 +0500] [32mINFO[39m (20584): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:16.631 +0500] [32mINFO[39m (20584): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:16.631 +0500] [32mINFO[39m (20584): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:16.631 +0500] [32mINFO[39m (20584): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:16.632 +0500] [32mINFO[39m (20584): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:16.634 +0500] [32mINFO[39m (20584): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:16.634 +0500] [32mINFO[39m (20584): [36mSeed complete[39m
+# [2026-11-30 20:50:16.675 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "224084ce-18b8-4642-8960-382a11052cb0"
+# [2026-11-30 20:50:16.720 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "a8aae33b-b0f2-4cc6-875b-3195053bf743"
+# Subtest: FR-1: Create template returns 201 with analysis result
+ok 26 - FR-1: Create template returns 201 with analysis result
+  ---
+  duration_ms: 2323.7573
+  ...
+# [2026-11-30 20:50:17.298 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "841b1891-1b57-4dd7-b360-2f7c10101250"
+# [2026-11-30 20:50:17.344 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/templates/e23b7a4d-dfee-4257-b164-7a84ad3b733c"
+#     requestId: "da52e23b-1b7d-456e-bbf9-57400c1deee6"
+# [2026-11-30 20:50:17.371 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "07e9b37f-1588-4c1b-9260-ff6648d0523a"
+# [2026-11-30 20:50:17.387 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "11685a2e-bc3e-44d9-a0d9-cf1d3fa77461"
+# Subtest: FR-1: Template analysis result has reproducibility fields
+ok 27 - FR-1: Template analysis result has reproducibility fields
+  ---
+  duration_ms: 533.5462
+  ...
+# Subtest: FR-1: Template creation without auth returns 401
+ok 28 - FR-1: Template creation without auth returns 401
+  ---
+  duration_ms: 41.7234
+  ...
+# [2026-11-30 20:50:17.875 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "c1fea8a2-ac37-42f4-bef5-8edd9ff1e973"
+# [2026-11-30 20:50:17.902 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "fe884f56-d2a7-457f-860b-66b4618bba26"
+# [2026-11-30 20:50:17.925 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "a28aeb7d-d346-45c0-9f01-19e2ec9b664d"
+# [2026-11-30 20:50:17.929 +0500] [33mWARN[39m (20584): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/templates"
+#     requestId: "a28aeb7d-d346-45c0-9f01-19e2ec9b664d"
+# [2026-11-30 20:50:17.949 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "02928a97-5b4b-441b-9e8f-1703c7081bdd"
+# [2026-11-30 20:50:17.988 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "a633fee7-2719-4526-b414-1d91a98558f2"
+# Subtest: FR-1: Invalid template returns E_VALIDATION
+ok 29 - FR-1: Invalid template returns E_VALIDATION
+  ---
+  duration_ms: 500.4426
+  ...
+# [2026-11-30 20:50:18.424 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "72bf6287-19c2-420f-b260-e26b5c8c4509"
+# [2026-11-30 20:50:18.430 +0500] [33mWARN[39m (20584): [36mInput validation failed.[39m
+#     code: "E_VALIDATION"
+#     path: "/api/v1/templates"
+#     requestId: "72bf6287-19c2-420f-b260-e26b5c8c4509"
+# [2026-11-30 20:50:18.453 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "ffc2fe95-65b5-4617-9666-d06e7699e1ae"
+# [2026-11-30 20:50:18.472 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "7fa41d62-d1e6-4bab-a590-909f87d6699c"
+# Subtest: FR-1: List templates returns array
+ok 30 - FR-1: List templates returns array
+  ---
+  duration_ms: 532.5267
+  ...
+# [2026-11-30 20:50:18.953 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/templates"
+#     requestId: "5bfcc601-59f4-4b65-a05f-daa517272487"
+# [2026-11-30 20:50:18.979 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "d8258f6e-5733-481e-a309-4fc93014824d"
+# [2026-11-30 20:50:19.004 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "e1d7a12d-71c5-48fd-90fb-623c88388572"
+# Subtest: FR-2: CSV import with valid file succeeds
+ok 31 - FR-2: CSV import with valid file succeeds
+  ---
+  duration_ms: 439.7952
+  ...
+# [2026-11-30 20:50:19.357 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "497c31d6-6be4-43f5-b868-63533d8113fb"
+# [2026-11-30 20:50:19.421 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "b8b19673-88b6-4aca-943c-19514896574b"
+# [2026-11-30 20:50:19.437 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "a7c44cfe-b188-4abb-9a3e-b3c6cb86e944"
+# Subtest: FR-2: CSV import accepts UTF-8 BOM before the header
+ok 32 - FR-2: CSV import accepts UTF-8 BOM before the header
+  ---
+  duration_ms: 441.9773
+  ...
+# [2026-11-30 20:50:19.833 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "79115016-6e6f-492b-b723-fca2cfd62247"
+# [2026-11-30 20:50:19.860 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "90dc741e-0e0f-4377-913b-73f837ee6973"
+# [2026-11-30 20:50:19.883 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "d1d8b7bf-b73e-4b85-87eb-d71746be15bc"
+# Subtest: FR-2: CSV import without confirm returns E_CONFIRM
+ok 33 - FR-2: CSV import without confirm returns E_CONFIRM
+  ---
+  duration_ms: 393.436
+  ...
+# [2026-11-30 20:50:20.233 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "0d35d598-5f60-4d3c-a1d4-913f9b59dd8d"
+# [2026-11-30 20:50:20.238 +0500] [33mWARN[39m (20584): [36mBulk import requires confirm=true.[39m
+#     code: "E_CONFIRM"
+#     path: "/api/v1/participants/import"
+#     requestId: "0d35d598-5f60-4d3c-a1d4-913f9b59dd8d"
+# [2026-11-30 20:50:20.260 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "ca9ce4e1-991c-4120-8aa3-bba79f775665"
+# [2026-11-30 20:50:20.277 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "e70c812e-2181-4b53-bc5e-f084dd518155"
+# Subtest: FR-2: Formula injection rows are rejected (TH2)
+ok 34 - FR-2: Formula injection rows are rejected (TH2)
+  ---
+  duration_ms: 351.3341
+  ...
+# [2026-11-30 20:50:20.583 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "c3adc955-1287-40fe-b956-a1fd698eb38a"
+# [2026-11-30 20:50:20.611 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "8db770c9-b0bb-4a32-af44-6426ff5a5b3b"
+# [2026-11-30 20:50:20.632 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "3f4e00ef-b177-4c69-b9c0-e714b4323335"
+# Subtest: FR-2: Non-CSV file is rejected (TH2)
+ok 35 - FR-2: Non-CSV file is rejected (TH2)
+  ---
+  duration_ms: 300.4161
+  ...
+# Subtest: T1: Landing page shows "nothing you type is stored" banner
+ok 36 - T1: Landing page shows "nothing you type is stored" banner
+  ---
+  duration_ms: 28.2998
+  ...
+# Subtest: T1: POST /t/s/:token discards body ÔÇö does not echo back any credential
+ok 37 - T1: POST /t/s/:token discards body ÔÇö does not echo back any credential
+  ---
+  duration_ms: 20.7685
+  ...
+# Subtest: FR-4: Open pixel returns 200 GIF for any token
+ok 38 - FR-4: Open pixel returns 200 GIF for any token
+  ---
+  duration_ms: 16.5968
+  ...
+# Subtest: FR-4: Open pixel returns GIF even for invalid token (no info leak)
+ok 39 - FR-4: Open pixel returns GIF even for invalid token (no info leak)
+  ---
+  duration_ms: 19.4475
+  ...
+# [2026-11-30 20:50:20.885 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "8359dd2c-9ec0-49d4-a617-26c9efd9c753"
+# [2026-11-30 20:50:20.891 +0500] [33mWARN[39m (20584): [36mOnly CSV files are accepted.[39m
+#     code: "E_FILE"
+#     path: "/api/v1/participants/import"
+#     requestId: "8359dd2c-9ec0-49d4-a617-26c9efd9c753"
+# [2026-11-30 20:50:20.907 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/landing/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+#     requestId: "171daeaa-d2e7-4a07-9f96-5cf1859c18cc"
+# [2026-11-30 20:50:20.937 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/t/s/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+#     requestId: "adffeace-5b0d-4d2e-99df-af9fc018bcda"
+# [2026-11-30 20:50:20.955 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/o/cccccccccccccccccccccccccccccccc"
+#     requestId: "32515b8c-666c-485a-a24a-9c72c0834689"
+# [2026-11-30 20:50:20.973 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/o/invalidtoken"
+#     requestId: "e0b9c975-7a20-4270-9051-dd75b1e57e19"
+# [2026-11-30 20:50:20.991 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/x/dddddddddddddddddddddddddddddddd"
+#     requestId: "93097119-deec-4ece-ac5d-a9b50b5dcd06"
+# Subtest: T2: Opt-out endpoint responds for valid-format token
+ok 40 - T2: Opt-out endpoint responds for valid-format token
+  ---
+  duration_ms: 19.8257
+  ...
+# [2026-11-30 20:50:21.017 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "b1aeb18e-13a2-475d-8dab-c39daf0e630f"
+# [2026-11-30 20:50:21.029 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "da042284-5929-41ce-8104-34ea072234ee"
+# [2026-11-30 20:50:21.246 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "76733f27-694b-4491-b871-3c28f0ebe757"
+# [2026-11-30 20:50:21.266 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/campaigns"
+#     requestId: "c252cbf4-17e0-4189-9130-62f67a0df95f"
+# [2026-11-30 20:50:21.290 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/x/cda25f910926aca05cc73f4715b6f90d"
+#     requestId: "486dc2d6-0c45-4774-aa07-5b8dff0f60f9"
+# [2026-11-30 20:50:21.303 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "d0e7efb1-ef62-40aa-9705-7acf9dd81a91"
+# [2026-11-30 20:50:21.309 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "fe6bd07f-30cf-4f58-aa69-9f1388f6f70e"
+# Subtest: T2: Valid opt-out updates participant status and date
+ok 41 - T2: Valid opt-out updates participant status and date
+  ---
+  duration_ms: 470.1672
+  ...
+# [2026-11-30 20:50:21.452 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/participants"
+#     requestId: "06ee247e-2aab-460b-99ef-c34465d6b990"
+# [2026-11-30 20:50:21.465 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/analytics/campaign/23b013e9-303e-49ee-a28e-b725774c2eb6"
+#     requestId: "1fe0c56d-d435-4ae1-84ed-ba7fa4e76730"
+# [2026-11-30 20:50:21.478 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "89bd5cb6-195c-46ae-98e5-e18add6b35ab"
+# [2026-11-30 20:50:21.487 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "e52d7831-8213-41bd-873a-65f94bd0ea93"
+# [2026-11-30 20:50:21.662 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "d0a4f80c-d9f3-41f0-8e1f-e5ea720f28d4"
+# [2026-11-30 20:50:21.678 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/campaigns"
+#     requestId: "bc4032c5-455f-41bf-a044-4e1aab8c08a6"
+# [2026-11-30 20:50:21.697 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/r/4ccbfe47fc6919df76db1b93c40080fc"
+#     requestId: "3d36a1a8-27d1-4e91-8243-072e6edeaaf3"
+# [2026-11-30 20:50:21.707 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/r/4ccbfe47fc6919df76db1b93c40080fc"
+#     requestId: "23c394a2-50bb-49c1-93a4-a9979826f63e"
+# [2026-11-30 20:50:21.718 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "00a3c5eb-fdf4-4337-b340-4f1e2ede1c52"
+# [2026-11-30 20:50:21.732 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "d9a3cc6d-bc3d-4b10-acac-13234be19869"
+# Subtest: T4: Valid report link is reflected once in campaign analytics
+ok 42 - T4: Valid report link is reflected once in campaign analytics
+  ---
+  duration_ms: 516.0573
+  ...
+# [2026-11-30 20:50:21.975 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/analytics/campaign/68b295d8-1c77-4c04-8763-12d376e633b6"
+#     requestId: "7e67cec7-5375-44e1-b0f5-85cb2b774a52"
+# [2026-11-30 20:50:22.003 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "82a64ff4-e9b7-45ad-ae2f-dffd24f3cc0b"
+# [2026-11-30 20:50:22.014 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "0b6bb014-13b0-4170-bea7-56910e4c5576"
+# [2026-11-30 20:50:22.224 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "5c26872e-8e51-47f4-983f-34c19efb1557"
+# [2026-11-30 20:50:22.251 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/campaigns"
+#     requestId: "b228d360-6a1d-4c4a-8d5f-a497c2c02e38"
+# [2026-11-30 20:50:22.265 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "38715f84-db7f-4386-97f1-8fc2f99d1668"
+# [2026-11-30 20:50:22.276 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "5cfee083-0aaa-4eb6-9eea-b63796e1b314"
+# Subtest: FR-6: Pre/post comparison reflects a reduced click rate after training
+ok 43 - FR-6: Pre/post comparison reflects a reduced click rate after training
+  ---
+  duration_ms: 487.588
+  ...
+# [2026-11-30 20:50:22.426 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "c64b2430-16e7-485a-a6e6-15f41f806428"
+# [2026-11-30 20:50:22.441 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/campaigns"
+#     requestId: "6f26e40a-b955-40dc-ae26-64f2376e04a2"
+# [2026-11-30 20:50:22.457 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/c/ed925cf20d70d7f560c5e1da08f11757"
+#     requestId: "e72d55a7-db1f-40eb-8da9-9ead6933ffd9"
+# [2026-11-30 20:50:22.469 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/analytics/prepost/243a69e2-2c39-4c41-99a9-aab1bdf76a39/097d11d4-b3a0-4b52-841c-fbe26ff65692"
+#     requestId: "2eb9a037-5f96-4c49-ba42-0578bf695104"
+# [2026-11-30 20:50:22.493 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "7b546a50-832c-45c0-b776-060617f80197"
+# [2026-11-30 20:50:22.505 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "58c80475-d8b8-4d94-8549-2a8bb80023d1"
+# [2026-11-30 20:50:22.658 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "34fb7461-2d0e-4539-afa9-fe2d7a3498a9"
+# [2026-11-30 20:50:22.676 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/campaigns"
+#     requestId: "5ebe5e6f-99af-4dbc-8799-d7be2fe74ed9"
+# [2026-11-30 20:50:22.691 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/c/65b3f6c59d07b6aeba7853869d6f6f39"
+#     requestId: "d1189226-a965-460c-9742-e4711d1c7887"
+# [2026-11-30 20:50:22.701 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/c/65b3f6c59d07b6aeba7853869d6f6f39"
+#     requestId: "9f468605-7feb-45a6-ae53-37f29b189d87"
+# [2026-11-30 20:50:22.713 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "883697f8-3311-4489-ac60-aac72da61d12"
+# [2026-11-30 20:50:22.721 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "8ab4e39c-68d9-42de-bc5f-480121652d1a"
+# [2026-11-30 20:50:22.872 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/analytics/campaign/09ef799d-ce11-4e0a-a5e8-161018ab6e51"
+#     requestId: "c728a5d0-6965-4239-bb20-8ce6cde6c4ea"
+# Subtest: FR-6: Repeated clicks by one participant count once in campaign summary
+ok 44 - FR-6: Repeated clicks by one participant count once in campaign summary
+  ---
+  duration_ms: 401.2983
+  ...
+# [2026-11-30 20:50:22.888 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "fdbdf0bc-d1b9-4c34-9970-0795e91dd2a5"
+# [2026-11-30 20:50:22.900 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "8249cd97-a791-4353-9031-2427f53fd264"
+# [2026-11-30 20:50:23.049 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "09dc3c5e-65b3-4c8d-96c7-652e6ba9219d"
+# [2026-11-30 20:50:23.062 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/lessons"
+#     requestId: "18726f35-f07f-4a8c-b0ea-3488748e4f08"
+# Subtest: FR-5: Create lesson returns 201
+ok 45 - FR-5: Create lesson returns 201
+  ---
+  duration_ms: 189.4838
+  ...
+# [2026-11-30 20:50:23.077 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "9f8d9e7a-19db-4826-acf7-f695ec0991e2"
+# [2026-11-30 20:50:23.087 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "ab903faf-26e8-47ef-8e59-0ea47a73c392"
+# [2026-11-30 20:50:23.234 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "280eaf36-e377-4453-adcc-504cb870ae75"
+# [2026-11-30 20:50:23.248 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/lessons"
+#     requestId: "00b8cf9f-1f32-4082-b2dd-4174682ce336"
+# Subtest: FR-5: Get lesson by template returns indicators
+ok 46 - FR-5: Get lesson by template returns indicators
+  ---
+  duration_ms: 193.2581
+  ...
+# [2026-11-30 20:50:23.258 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/lessons/by-template/45f90783-01f5-491a-be05-41c4e51ef653"
+#     requestId: "85632a69-f2a7-4e87-9f20-02556f44f507"
+# [2026-11-30 20:50:23.271 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "6d1aee37-16b8-4f48-a666-f1584c390861"
+# [2026-11-30 20:50:23.279 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "c5122959-42d6-45c2-9a56-a3b4277d1d0d"
+# Subtest: FR-6: Campaign analytics returns summary
+ok 47 - FR-6: Campaign analytics returns summary
+  ---
+  duration_ms: 180.8969
+  ...
+# [2026-11-30 20:50:23.424 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "59a34f13-70a0-46db-a056-ffa4dba68584"
+# [2026-11-30 20:50:23.434 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/campaigns"
+#     requestId: "c46926e5-b84e-4093-95c6-979556387e06"
+# [2026-11-30 20:50:23.440 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/analytics/campaign/a200a73c-2633-4e97-9274-682ad47cfe98"
+#     requestId: "0d04e63e-c217-4f97-b04a-fbbb4b839744"
+# [2026-11-30 20:50:23.449 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "48e16ba9-4c5e-453f-8c7b-57e20461264b"
+# [2026-11-30 20:50:23.454 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "3735b9a8-50a6-4958-8c25-904baa5de273"
+# Subtest: FR-6: Analytics for unknown campaign returns 404
+ok 48 - FR-6: Analytics for unknown campaign returns 404
+  ---
+  duration_ms: 160.6084
+  ...
+# [2026-11-30 20:50:23.599 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/analytics/campaign/00000000-0000-0000-0000-000000000000"
+#     requestId: "f2f112db-31a8-4d46-ad8d-3e6b12c84584"
+# [2026-11-30 20:50:23.601 +0500] [33mWARN[39m (20584): [36mCampaign not found.[39m
+#     code: "E_NOT_FOUND"
+#     path: "/api/v1/analytics/campaign/00000000-0000-0000-0000-000000000000"
+#     requestId: "f2f112db-31a8-4d46-ad8d-3e6b12c84584"
+# [2026-11-30 20:50:23.610 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "0e0fc106-aed1-485c-bf16-5400e2dc6c3f"
+# [2026-11-30 20:50:23.619 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "d7137a2a-d03e-4949-8d66-25b4e3ab5faa"
+# [2026-11-30 20:50:23.724 +0500] [34mDEBUG[39m (20584): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "6ebc72a6-f11d-42d8-8558-48f27790dbe3"
+# [2026-11-30 20:50:23.767 +0500] [33mWARN[39m (20584): [36mUpload rejected[39m
+#     code: "LIMIT_FILE_SIZE"
+#     path: "/api/v1/participants/import"
+#     requestId: "6ebc72a6-f11d-42d8-8558-48f27790dbe3"
+# Subtest: FR-2: Oversized CSV is rejected with 400 E_FILE, not a 500 (T-final)
+ok 49 - FR-2: Oversized CSV is rejected with 400 E_FILE, not a 500 (T-final)
+  ---
+  duration_ms: 164.2928
+  ...
+# Subtest: T-final d: Migration is idempotent ÔÇö running twice causes no errors
+ok 50 - T-final d: Migration is idempotent ÔÇö running twice causes no errors
+  ---
+  duration_ms: 4.4077
+  ...
+# Subtest: T-final d: All 11 tables exist after double migration
+ok 51 - T-final d: All 11 tables exist after double migration
+  ---
+  duration_ms: 1.4869
+  ...
+# Subtest: T-final d: Data written before simulated restart persists after
+ok 52 - T-final d: Data written before simulated restart persists after
+  ---
+  duration_ms: 76.7782
+  ...
+# Subtest: T-final d: Audit chain is valid after simulated restart
+ok 53 - T-final d: Audit chain is valid after simulated restart
+  ---
+  duration_ms: 31.0008
+  ...
+# Subtest: T-final d: Config loader throws if SESSION_SECRET is missing
+ok 54 - T-final d: Config loader throws if SESSION_SECRET is missing
+  ---
+  duration_ms: 4.2608
+  ...
+# Subtest: T-final d: Config loader throws if SESSION_SECRET is CHANGE_ME placeholder
+ok 55 - T-final d: Config loader throws if SESSION_SECRET is CHANGE_ME placeholder
+  ---
+  duration_ms: 3.3703
+  ...
+# Subtest: T-final d: Health endpoint responds after simulated restart
+ok 56 - T-final d: Health endpoint responds after simulated restart
+  ---
+  duration_ms: 2034.3848
+  ...
+# [2026-11-30 20:50:15.271 +0500] [34mDEBUG[39m (22036): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "b6e4d4b8-aa1c-4ffd-ba54-fc8f664ff251"
+# [2026-11-30 20:50:13.154 +0500] [32mINFO[39m (22036): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_recovery_22036.db"
+# [2026-11-30 20:50:13.155 +0500] [32mINFO[39m (22036): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.166 +0500] [32mINFO[39m (22036): [36mMigrations complete[39m
+# [2026-11-30 20:50:13.179 +0500] [32mINFO[39m (22036): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.180 +0500] [32mINFO[39m (22036): [36mMigrations complete[39m
+# [2026-11-30 20:50:13.180 +0500] [32mINFO[39m (22036): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.180 +0500] [32mINFO[39m (22036): [36mMigrations complete[39m
+# [2026-11-30 20:50:13.261 +0500] [32mINFO[39m (22036): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_recovery_22036.db"
+# [2026-11-30 20:50:13.292 +0500] [32mINFO[39m (22036): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_recovery_22036.db"
+# [2026-11-30 20:50:13.612 +0500] [32mINFO[39m (1064): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_audit_1064.db"
+# [2026-11-30 20:50:13.614 +0500] [32mINFO[39m (1064): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.625 +0500] [32mINFO[39m (1064): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.016 +0500] [32mINFO[39m (1064): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:15.017 +0500] [32mINFO[39m (1064): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.551 +0500] [32mINFO[39m (1064): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:16.093 +0500] [32mINFO[39m (1064): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:16.611 +0500] [32mINFO[39m (1064): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# [2026-11-30 20:50:16.611 +0500] [32mINFO[39m (1064): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:16.612 +0500] [32mINFO[39m (1064): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:16.612 +0500] [32mINFO[39m (1064): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:16.612 +0500] [32mINFO[39m (1064): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:16.612 +0500] [32mINFO[39m (1064): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:16.613 +0500] [32mINFO[39m (1064): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:16.613 +0500] [32mINFO[39m (1064): [36mSeed complete[39m
+# [2026-11-30 20:50:16.657 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "1d4ba9ef-4126-43ef-b643-db47c8a3d188"
+# [2026-11-30 20:50:16.711 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "527082e4-8fe5-4d06-bb9d-e544ca642cd8"
+# [2026-11-30 20:50:17.234 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "f48ac034-a9b5-49f2-b1d5-e91ec5a2771a"
+# [2026-11-30 20:50:17.257 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "efa64dab-69fa-42fc-adcc-2a68ee4f0f7c"
+# [2026-11-30 20:50:17.700 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "aae80c23-56d6-4ec3-a28f-914fc16295a7"
+# [2026-11-30 20:50:17.714 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "746a8e42-f0be-4da1-915c-e5dd6b5bb32e"
+# Subtest: Chain is valid after seed + login events
+ok 57 - Chain is valid after seed + login events
+  ---
+  duration_ms: 3175.3335
+  ...
+# [2026-11-30 20:50:18.177 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/audit/verify"
+#     requestId: "b94ec53b-aaaf-44a4-a041-3e8d5baf5454"
+# [2026-11-30 20:50:18.221 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "5b2727c9-f3ce-4372-8b37-7cfce8bb6926"
+# [2026-11-30 20:50:18.242 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "fb0a9602-10bf-4c21-b87d-6d5535870d87"
+# Subtest: Tampering with a row breaks the chain (TH7)
+ok 58 - Tampering with a row breaks the chain (TH7)
+  ---
+  duration_ms: 527.1136
+  ...
+# Subtest: verifyChain returns firstTamperedSeq pointing to tampered row (TH7)
+ok 59 - verifyChain returns firstTamperedSeq pointing to tampered row (TH7)
+  ---
+  duration_ms: 3.1205
+  ...
+# [2026-11-30 20:50:18.706 +0500] [34mDEBUG[39m (1064): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/audit/verify"
+#     requestId: "eb668d61-f97e-44d7-b77c-0bd13b317e41"
+# [2026-11-30 20:50:13.638 +0500] [32mINFO[39m (17520): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_nocreds_17520.db"
+# [2026-11-30 20:50:13.639 +0500] [32mINFO[39m (17520): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.650 +0500] [32mINFO[39m (17520): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.030 +0500] [32mINFO[39m (17520): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:15.030 +0500] [32mINFO[39m (17520): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.572 +0500] [32mINFO[39m (17520): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:16.059 +0500] [32mINFO[39m (17520): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:16.559 +0500] [32mINFO[39m (17520): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# Subtest: T1: POST /t/s/:token never stores anything from request body
+ok 60 - T1: POST /t/s/:token never stores anything from request body
+  ---
+  duration_ms: 1631.8732
+  ...
+# [2026-11-30 20:50:16.560 +0500] [32mINFO[39m (17520): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:16.560 +0500] [32mINFO[39m (17520): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:16.560 +0500] [32mINFO[39m (17520): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:16.560 +0500] [32mINFO[39m (17520): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:16.561 +0500] [32mINFO[39m (17520): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:16.562 +0500] [32mINFO[39m (17520): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:16.562 +0500] [32mINFO[39m (17520): [36mSeed complete[39m
+# [2026-11-30 20:50:16.613 +0500] [34mDEBUG[39m (17520): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/t/s/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+#     requestId: "7a749dba-5cfd-42b0-bec7-a81c8cac9a86"
+# Subtest: T1: Audit log does not contain submitted passwords
+ok 61 - T1: Audit log does not contain submitted passwords
+  ---
+  duration_ms: 23.508
+  ...
+# [2026-11-30 20:50:16.692 +0500] [34mDEBUG[39m (17520): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/t/s/ffffffffffffffffffffffffffffffff"
+#     requestId: "45372525-c7ae-4194-a6b8-1a1d14c986bc"
+# [2026-11-30 20:50:16.721 +0500] [34mDEBUG[39m (17520): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/landing/a81181cd24c3bef4dacfecf0ddf1340d"
+#     requestId: "8470de2c-713f-47e1-a495-9d6e31f6f451"
+# Subtest: T1: Landing page HTML contains "nothing you type is stored" (banner check)
+ok 62 - T1: Landing page HTML contains "nothing you type is stored" (banner check)
+  ---
+  duration_ms: 27.237
+  ...
+# [2026-11-30 20:50:16.744 +0500] [34mDEBUG[39m (17520): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/x/b01323bb22412207f00be305b2497741"
+#     requestId: "4f21cc67-8967-4e8c-b67b-17aa37555906"
+# Subtest: T2: Opt-out sets opt_out_at and consent_status=withdrawn
+ok 63 - T2: Opt-out sets opt_out_at and consent_status=withdrawn
+  ---
+  duration_ms: 25.8551
+  ...
+# Subtest: T2: Opted-out participant blocked by consent policy
+ok 64 - T2: Opted-out participant blocked by consent policy
+  ---
+  duration_ms: 1.4616
+  ...
+# Subtest: TH11: filterConsented blocks opted-out participants from send list
+ok 65 - TH11: filterConsented blocks opted-out participants from send list
+  ---
+  duration_ms: 0.7256
+  ...
+# Subtest: T1/TH: Landing page HTML-escapes operator-supplied template text
+ok 66 - T1/TH: Landing page HTML-escapes operator-supplied template text
+  ---
+  duration_ms: 21.96
+  ...
+# [2026-11-30 20:50:16.776 +0500] [34mDEBUG[39m (17520): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/landing/76a358d45c40d3b438a3747748357271"
+#     requestId: "4e61117e-7aaa-4d3d-9068-4d15308bff12"
+# [2026-11-30 20:50:13.810 +0500] [32mINFO[39m (12152): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_rbac_12152.db"
+# [2026-11-30 20:50:13.811 +0500] [32mINFO[39m (12152): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.824 +0500] [32mINFO[39m (12152): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.036 +0500] [32mINFO[39m (12152): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:15.036 +0500] [32mINFO[39m (12152): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.583 +0500] [32mINFO[39m (12152): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:16.100 +0500] [32mINFO[39m (12152): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:16.627 +0500] [32mINFO[39m (12152): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# [2026-11-30 20:50:16.628 +0500] [32mINFO[39m (12152): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:16.628 +0500] [32mINFO[39m (12152): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:16.628 +0500] [32mINFO[39m (12152): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:16.628 +0500] [32mINFO[39m (12152): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:16.628 +0500] [32mINFO[39m (12152): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:16.629 +0500] [32mINFO[39m (12152): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:16.629 +0500] [32mINFO[39m (12152): [36mSeed complete[39m
+# [2026-11-30 20:50:16.664 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/users"
+#     requestId: "7f9cd534-a644-43f8-ace3-ec44bf9247a3"
+# [2026-11-30 20:50:16.680 +0500] [33mWARN[39m (12152): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/admin/users"
+#     requestId: "7f9cd534-a644-43f8-ace3-ec44bf9247a3"
+# Subtest: Unauthenticated request to admin endpoint returns 401
+ok 67 - Unauthenticated request to admin endpoint returns 401
+  ---
+  duration_ms: 1653.2617
+  ...
+# [2026-11-30 20:50:16.717 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "e28efa1e-3ae7-439a-b592-b3c2502f971c"
+# [2026-11-30 20:50:16.742 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "379516ae-9705-4b84-840b-d289f0f86073"
+# Subtest: Viewer cannot list users (TH6)
+ok 68 - Viewer cannot list users (TH6)
+  ---
+  duration_ms: 665.7571
+  ...
+# [2026-11-30 20:50:17.351 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/users"
+#     requestId: "6dfdd0cc-4e4a-4fdd-bbd9-51a1e7366020"
+# [2026-11-30 20:50:17.364 +0500] [33mWARN[39m (12152): [36mAccess denied.[39m
+#     code: "E_FORBIDDEN"
+#     path: "/api/v1/admin/users"
+#     requestId: "6dfdd0cc-4e4a-4fdd-bbd9-51a1e7366020"
+# [2026-11-30 20:50:17.381 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "b2e5b496-65c3-4411-9703-c2fa6d90fc0e"
+# [2026-11-30 20:50:17.402 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "51758aba-ed8d-4a02-b3b7-490ec94632c9"
+# Subtest: Viewer cannot view audit log (TH6)
+ok 69 - Viewer cannot view audit log (TH6)
+  ---
+  duration_ms: 514.524
+  ...
+# [2026-11-30 20:50:17.874 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/audit"
+#     requestId: "3ce168ad-f6b8-4093-8abc-c56127a82525"
+# [2026-11-30 20:50:17.879 +0500] [33mWARN[39m (12152): [36mAccess denied.[39m
+#     code: "E_FORBIDDEN"
+#     path: "/api/v1/admin/audit"
+#     requestId: "3ce168ad-f6b8-4093-8abc-c56127a82525"
+# [2026-11-30 20:50:17.897 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "5b5a8538-3354-4ada-8012-3e8bc613adec"
+# [2026-11-30 20:50:17.918 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "7b8e6a60-04e0-441b-8582-720a40dedda0"
+# Subtest: Viewer cannot create users (TH6)
+ok 70 - Viewer cannot create users (TH6)
+  ---
+  duration_ms: 528.5291
+  ...
+# [2026-11-30 20:50:18.403 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/admin/users"
+#     requestId: "21fa4849-b244-4f34-b30e-88b0b2ee2101"
+# [2026-11-30 20:50:18.407 +0500] [33mWARN[39m (12152): [36mAccess denied.[39m
+#     code: "E_FORBIDDEN"
+#     path: "/api/v1/admin/users"
+#     requestId: "21fa4849-b244-4f34-b30e-88b0b2ee2101"
+# [2026-11-30 20:50:18.431 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "ba653c77-abf7-4420-87d2-54b310eb53e5"
+# [2026-11-30 20:50:18.454 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "59b9b650-c0f6-4c61-ba10-66df560c4a63"
+# Subtest: Operator cannot list users (TH6)
+ok 71 - Operator cannot list users (TH6)
+  ---
+  duration_ms: 529.9555
+  ...
+# [2026-11-30 20:50:18.930 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/users"
+#     requestId: "483229de-227a-4b06-b4ef-06c4d95eb8ba"
+# [2026-11-30 20:50:18.937 +0500] [33mWARN[39m (12152): [36mAccess denied.[39m
+#     code: "E_FORBIDDEN"
+#     path: "/api/v1/admin/users"
+#     requestId: "483229de-227a-4b06-b4ef-06c4d95eb8ba"
+# [2026-11-30 20:50:18.964 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "3c6627e8-d11b-4b31-b032-c584fd8cbfcb"
+# [2026-11-30 20:50:18.996 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "f40b4a70-2346-4fd4-9096-40ecba05f3ef"
+# Subtest: Operator cannot view audit log (TH6)
+ok 72 - Operator cannot view audit log (TH6)
+  ---
+  duration_ms: 434.3107
+  ...
+# [2026-11-30 20:50:19.365 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/audit"
+#     requestId: "e21ea09e-4882-42bd-86dd-51d73608f53e"
+# [2026-11-30 20:50:19.371 +0500] [33mWARN[39m (12152): [36mAccess denied.[39m
+#     code: "E_FORBIDDEN"
+#     path: "/api/v1/admin/audit"
+#     requestId: "e21ea09e-4882-42bd-86dd-51d73608f53e"
+# [2026-11-30 20:50:19.389 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "c9ad9c04-77fc-497c-926c-902834356ba1"
+# [2026-11-30 20:50:19.406 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "6007fb44-f9ad-418b-b964-068c41d60b60"
+# Subtest: Admin can list users
+ok 73 - Admin can list users
+  ---
+  duration_ms: 365.6553
+  ...
+# [2026-11-30 20:50:19.733 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/users"
+#     requestId: "7fc0eec0-677e-47c4-ad1c-1cf97893e917"
+# [2026-11-30 20:50:19.755 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "f63958da-fd4b-428d-b82a-2356a6c8ad41"
+# [2026-11-30 20:50:19.784 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "def0c851-2abe-47bb-87f4-c310e3ff1bb8"
+# [2026-11-30 20:50:20.119 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/audit"
+#     requestId: "568643d4-999d-4933-a0d5-8f37a87b0197"
+# Subtest: Admin can view audit log
+ok 74 - Admin can view audit log
+  ---
+  duration_ms: 386.7062
+  ...
+# [2026-11-30 20:50:20.155 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "01c58f27-47ca-4498-8c1f-bebeee275bce"
+# [2026-11-30 20:50:20.170 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "72602302-a86e-4a1e-ac2e-cc59be701bd3"
+# [2026-11-30 20:50:20.486 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/users"
+#     requestId: "9d6bb596-1d30-4b28-ac3c-e0651cc7b376"
+# [2026-11-30 20:50:20.507 +0500] [33mWARN[39m (12152): [36mAccess denied.[39m
+#     code: "E_FORBIDDEN"
+#     path: "/api/v1/admin/users"
+#     requestId: "9d6bb596-1d30-4b28-ac3c-e0651cc7b376"
+# [2026-11-30 20:50:20.519 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "b649c4da-80da-49f6-a308-978aac4b5399"
+# [2026-11-30 20:50:20.543 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "be10125c-243e-47c0-b25a-2c522f85af85"
+# Subtest: Denied access attempt is recorded in audit log (TH6)
+ok 75 - Denied access attempt is recorded in audit log (TH6)
+  ---
+  duration_ms: 678.2552
+  ...
+# [2026-11-30 20:50:20.799 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/audit"
+#     requestId: "d1c7871d-0c1e-4198-898c-8bd830236fe4"
+# [2026-11-30 20:50:20.832 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "f97179a7-f66d-4510-854c-caec67e0167d"
+# [2026-11-30 20:50:20.854 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "5ef4a573-10bb-4efa-b4ca-02ac7c2abecb"
+# Subtest: Denied access response does not reveal the protected resource (TH6)
+ok 76 - Denied access response does not reveal the protected resource (TH6)
+  ---
+  duration_ms: 310.1606
+  ...
+# [2026-11-30 20:50:21.111 +0500] [34mDEBUG[39m (12152): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/users"
+#     requestId: "4608beec-00e9-499a-ab00-54363afa4d65"
+# [2026-11-30 20:50:21.116 +0500] [33mWARN[39m (12152): [36mAccess denied.[39m
+#     code: "E_FORBIDDEN"
+#     path: "/api/v1/admin/users"
+#     requestId: "4608beec-00e9-499a-ab00-54363afa4d65"
+# [2026-11-30 20:50:13.879 +0500] [32mINFO[39m (20668): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_repeated_20668.db"
+# [2026-11-30 20:50:13.880 +0500] [32mINFO[39m (20668): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.893 +0500] [32mINFO[39m (20668): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.187 +0500] [32mINFO[39m (20668): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:15.188 +0500] [32mINFO[39m (20668): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.744 +0500] [32mINFO[39m (20668): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:16.283 +0500] [32mINFO[39m (20668): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:16.724 +0500] [32mINFO[39m (20668): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# [2026-11-30 20:50:16.725 +0500] [32mINFO[39m (20668): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:16.725 +0500] [32mINFO[39m (20668): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:16.725 +0500] [32mINFO[39m (20668): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:16.725 +0500] [32mINFO[39m (20668): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:16.725 +0500] [32mINFO[39m (20668): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:16.726 +0500] [32mINFO[39m (20668): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:16.727 +0500] [32mINFO[39m (20668): [36mSeed complete[39m
+# [2026-11-30 20:50:16.782 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/c/12775971466507c3ed1fe84833c5cc1b"
+#     requestId: "2f31d0f0-dc87-48ee-85ff-a80488835c90"
+# [2026-11-30 20:50:16.872 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/c/12775971466507c3ed1fe84833c5cc1b"
+#     requestId: "031b1d6c-7c9a-4ea7-bd99-18b76cff6409"
+# Subtest: T-final c: Double-click records only one clicked event
+ok 77 - T-final c: Double-click records only one clicked event
+  ---
+  duration_ms: 1663.1726
+  ...
+# [2026-11-30 20:50:16.899 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/t/s/91bb7d4a1ce68549b281e4bf79ceb43f"
+#     requestId: "dc5cb66e-c3b7-4fd3-b195-ca23e3e222d5"
+# Subtest: T-final c: Double-submit records only one submitted event
+ok 78 - T-final c: Double-submit records only one submitted event
+  ---
+  duration_ms: 79.0328
+  ...
+# [2026-11-30 20:50:16.941 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/t/s/91bb7d4a1ce68549b281e4bf79ceb43f"
+#     requestId: "f9388903-060a-469a-9d69-8c7884035689"
+# [2026-11-30 20:50:16.976 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/r/544fbea18c91140f2ae2141eace2eef8"
+#     requestId: "1030f770-7f12-4b68-9fb5-ab2e37514ba2"
+# [2026-11-30 20:50:16.997 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/r/544fbea18c91140f2ae2141eace2eef8"
+#     requestId: "6c95245a-c2ba-4107-9d10-39d51057fc36"
+# Subtest: T-final c: Double-report records only one reported event
+ok 79 - T-final c: Double-report records only one reported event
+  ---
+  duration_ms: 43.1919
+  ...
+# [2026-11-30 20:50:17.020 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/o/96823cda113bef58c454fb2c3a28ec05"
+#     requestId: "7710e285-7548-4029-bdc9-ce00a294713c"
+# Subtest: T-final c: Double open records only one opened event
+ok 80 - T-final c: Double open records only one opened event
+  ---
+  duration_ms: 36.8151
+  ...
+# [2026-11-30 20:50:17.035 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/o/96823cda113bef58c454fb2c3a28ec05"
+#     requestId: "faacfa43-c096-431d-aba9-72f1dab8f25f"
+# [2026-11-30 20:50:17.057 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/o/5a8a465e55ca802799847979fb187f78"
+#     requestId: "7fabf9b8-7e93-4e06-be90-7386fc39b8f7"
+# [2026-11-30 20:50:17.092 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/c/5a8a465e55ca802799847979fb187f78"
+#     requestId: "527d3cce-6a47-4c61-baf4-aeddca205655"
+# [2026-11-30 20:50:17.116 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/t/s/5a8a465e55ca802799847979fb187f78"
+#     requestId: "b9c740ce-1eea-41f3-8d33-d13734974a14"
+# [2026-11-30 20:50:17.142 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/r/5a8a465e55ca802799847979fb187f78"
+#     requestId: "5a50e397-44aa-4709-84ef-a24be5804e9e"
+# [2026-11-30 20:50:17.173 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/o/5a8a465e55ca802799847979fb187f78"
+#     requestId: "32901b84-79a9-4f8d-8532-cb7fb3e7ce0a"
+# [2026-11-30 20:50:17.191 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/c/5a8a465e55ca802799847979fb187f78"
+#     requestId: "568f5fb8-fadc-490b-afd5-239481ce5ee9"
+# [2026-11-30 20:50:17.206 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/t/s/5a8a465e55ca802799847979fb187f78"
+#     requestId: "8926bfe8-d2d9-4946-bbf3-6f1eb4dc7eb7"
+# [2026-11-30 20:50:17.219 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/r/5a8a465e55ca802799847979fb187f78"
+#     requestId: "c55c43e3-1424-4b30-9a5e-668c2a26954c"
+# Subtest: T-final c: Multiple different event types are each recorded once
+ok 81 - T-final c: Multiple different event types are each recorded once
+  ---
+  duration_ms: 204.0758
+  ...
+# [2026-11-30 20:50:17.263 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/x/3bb9e0ddcad134cf5c71c244d900b4cd"
+#     requestId: "44508a5c-70c3-478d-afc6-d784f2b4dac5"
+# Subtest: T-final c: Double opt-out is handled safely
+ok 82 - T-final c: Double opt-out is handled safely
+  ---
+  duration_ms: 68.8251
+  ...
+# [2026-11-30 20:50:17.304 +0500] [34mDEBUG[39m (20668): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/t/x/3bb9e0ddcad134cf5c71c244d900b4cd"
+#     requestId: "dee4e9dd-1dc0-4f92-a755-57074c512855"
+# [2026-11-30 20:50:13.942 +0500] [32mINFO[39m (14392): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_session_14392.db"
+# [2026-11-30 20:50:13.943 +0500] [32mINFO[39m (14392): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:13.953 +0500] [32mINFO[39m (14392): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.172 +0500] [32mINFO[39m (14392): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:15.173 +0500] [32mINFO[39m (14392): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.764 +0500] [32mINFO[39m (14392): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:16.297 +0500] [32mINFO[39m (14392): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:16.782 +0500] [32mINFO[39m (14392): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# [2026-11-30 20:50:16.783 +0500] [32mINFO[39m (14392): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:16.783 +0500] [32mINFO[39m (14392): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:16.783 +0500] [32mINFO[39m (14392): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:16.783 +0500] [32mINFO[39m (14392): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:16.783 +0500] [32mINFO[39m (14392): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:16.784 +0500] [32mINFO[39m (14392): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:16.784 +0500] [32mINFO[39m (14392): [36mSeed complete[39m
+# [2026-11-30 20:50:16.817 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "5a3fbb8e-d5e0-42f3-8734-0dbf228348e0"
+# [2026-11-30 20:50:16.861 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "62f8e8d4-1cab-4432-90b5-a1634df61789"
+# Subtest: TH5: Session ID rotates after login (prevents session fixation)
+ok 83 - TH5: Session ID rotates after login (prevents session fixation)
+  ---
+  duration_ms: 2177.1199
+  ...
+# [2026-11-30 20:50:17.392 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "4914f539-db61-47bb-8684-08f0501e39e7"
+# [2026-11-30 20:50:17.419 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "15a170ca-70c1-4cd8-bb0a-e11a3be180fe"
+# Subtest: TH5: Session cookie is HttpOnly (not readable by JS)
+ok 84 - TH5: Session cookie is HttpOnly (not readable by JS)
+  ---
+  duration_ms: 492.3573
+  ...
+# [2026-11-30 20:50:17.885 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "ee4f79f1-03da-4d89-a66a-1457d31ee08b"
+# [2026-11-30 20:50:17.905 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "b8b2c0b7-11e4-4f9b-948c-058a00186d51"
+# Subtest: TH5: Session cookie has SameSite=Strict
+ok 85 - TH5: Session cookie has SameSite=Strict
+  ---
+  duration_ms: 478.9973
+  ...
+# [2026-11-30 20:50:18.369 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "8a3ec9b5-4ec3-4df1-a50f-887dc931b509"
+# [2026-11-30 20:50:18.400 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "7b9847cb-d655-41b2-ae02-394a39912138"
+# Subtest: TH5: Old session cookie rejected after logout
+ok 86 - TH5: Old session cookie rejected after logout
+  ---
+  duration_ms: 573.2566
+  ...
+# Subtest: TH5: Request without any session cookie returns 401
+ok 87 - TH5: Request without any session cookie returns 401
+  ---
+  duration_ms: 26.7845
+  ...
+# [2026-11-30 20:50:18.859 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/auth/me"
+#     requestId: "97de659d-c87a-4192-a2b7-1376f0c9fb8a"
+# [2026-11-30 20:50:18.895 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/logout"
+#     requestId: "404b5d1e-9200-4b1a-987d-005c611a926d"
+# [2026-11-30 20:50:18.919 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/auth/me"
+#     requestId: "36ae1344-8728-4e44-aa82-aad0f1ab95fb"
+# [2026-11-30 20:50:18.923 +0500] [33mWARN[39m (14392): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/me"
+#     requestId: "36ae1344-8728-4e44-aa82-aad0f1ab95fb"
+# [2026-11-30 20:50:18.939 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/auth/me"
+#     requestId: "24bc6fa9-6624-4f92-9758-49ba3203ebad"
+# [2026-11-30 20:50:18.943 +0500] [33mWARN[39m (14392): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/me"
+#     requestId: "24bc6fa9-6624-4f92-9758-49ba3203ebad"
+# [2026-11-30 20:50:18.966 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/auth/me"
+#     requestId: "f461f104-4bf6-4694-b692-ef281c2076b9"
+# Subtest: TH5: Fabricated session cookie returns 401
+ok 88 - TH5: Fabricated session cookie returns 401
+  ---
+  duration_ms: 31.3077
+  ...
+# [2026-11-30 20:50:18.979 +0500] [33mWARN[39m (14392): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/auth/me"
+#     requestId: "f461f104-4bf6-4694-b692-ef281c2076b9"
+# [2026-11-30 20:50:19.009 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/templates"
+#     requestId: "2fec184d-1497-4ecf-9da1-fc1a40b9a661"
+# [2026-11-30 20:50:19.012 +0500] [33mWARN[39m (14392): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/templates"
+#     requestId: "2fec184d-1497-4ecf-9da1-fc1a40b9a661"
+# [2026-11-30 20:50:19.056 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/participants"
+#     requestId: "d770b86e-ab49-467f-a77d-ba46ddfa9c58"
+# [2026-11-30 20:50:19.060 +0500] [33mWARN[39m (14392): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/participants"
+#     requestId: "d770b86e-ab49-467f-a77d-ba46ddfa9c58"
+# [2026-11-30 20:50:19.071 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/campaigns"
+#     requestId: "5ca7d150-c937-46cd-8af4-7ab36355e420"
+# [2026-11-30 20:50:19.081 +0500] [33mWARN[39m (14392): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/campaigns"
+#     requestId: "5ca7d150-c937-46cd-8af4-7ab36355e420"
+# [2026-11-30 20:50:19.093 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/users"
+#     requestId: "be132d83-86f5-4627-8e5d-93419abb44b8"
+# [2026-11-30 20:50:19.106 +0500] [33mWARN[39m (14392): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/admin/users"
+#     requestId: "be132d83-86f5-4627-8e5d-93419abb44b8"
+# [2026-11-30 20:50:19.122 +0500] [34mDEBUG[39m (14392): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/admin/audit"
+#     requestId: "cd7a2de3-82e5-4bde-807e-a86e83b4e23a"
+# Subtest: TH5: Protected endpoints return 401 without session
+ok 89 - TH5: Protected endpoints return 401 without session
+  ---
+  duration_ms: 160.4598
+  ...
+# [2026-11-30 20:50:19.140 +0500] [33mWARN[39m (14392): [36mAuthentication required.[39m
+#     code: "E_AUTH"
+#     path: "/api/v1/admin/audit"
+#     requestId: "cd7a2de3-82e5-4bde-807e-a86e83b4e23a"
+# [2026-11-30 20:50:14.050 +0500] [32mINFO[39m (20408): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_sqli_20408.db"
+# [2026-11-30 20:50:14.052 +0500] [32mINFO[39m (20408): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:14.071 +0500] [32mINFO[39m (20408): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.169 +0500] [32mINFO[39m (20408): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:15.170 +0500] [32mINFO[39m (20408): [36mMigrations complete[39m
+# [2026-11-30 20:50:15.687 +0500] [32mINFO[39m (20408): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:16.195 +0500] [32mINFO[39m (20408): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:16.692 +0500] [32mINFO[39m (20408): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# Subtest: TH3: SQL injection in login username returns E_AUTH not DB error
+ok 90 - TH3: SQL injection in login username returns E_AUTH not DB error
+  ---
+  duration_ms: 1629.6515
+  ...
+# [2026-11-30 20:50:16.693 +0500] [32mINFO[39m (20408): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:16.693 +0500] [32mINFO[39m (20408): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:16.693 +0500] [32mINFO[39m (20408): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:16.693 +0500] [32mINFO[39m (20408): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:16.694 +0500] [32mINFO[39m (20408): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:16.694 +0500] [32mINFO[39m (20408): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:16.694 +0500] [32mINFO[39m (20408): [36mSeed complete[39m
+# [2026-11-30 20:50:16.730 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "ecdb7c02-d318-45db-a05e-a991720c5634"
+# [2026-11-30 20:50:16.778 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "4959dc1a-63b9-49d2-86c0-ab38623cbf28"
+# [2026-11-30 20:50:16.816 +0500] [33mWARN[39m (20408): [36mInput validation failed.[39m
+#     code: "E_VALIDATION"
+#     path: "/api/v1/auth/login"
+#     requestId: "4959dc1a-63b9-49d2-86c0-ab38623cbf28"
+# [2026-11-30 20:50:16.833 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "07518f1b-06b3-417c-813e-71e39eec8638"
+# [2026-11-30 20:50:16.846 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "7e818f54-0c2d-4658-9b8d-f044ce7e3fc7"
+# Subtest: TH3: SQL injection in campaign ID path returns 400 or 404
+ok 91 - TH3: SQL injection in campaign ID path returns 400 or 404
+  ---
+  duration_ms: 576.5573
+  ...
+# [2026-11-30 20:50:17.385 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/campaigns/%27%20OR%20%271%27=%271"
+#     requestId: "171457d7-b2d9-4d85-88a2-71e25c50ad3c"
+# [2026-11-30 20:50:17.392 +0500] [33mWARN[39m (20408): [36mCampaign not found.[39m
+#     code: "E_NOT_FOUND"
+#     path: "/api/v1/campaigns/%27%20OR%20%271%27=%271"
+#     requestId: "171457d7-b2d9-4d85-88a2-71e25c50ad3c"
+# [2026-11-30 20:50:17.410 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "15bf2216-5567-467a-b2ad-6941f4c3aa11"
+# [2026-11-30 20:50:17.430 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "a93225f7-bd54-44b7-b689-a4fd4f92f6c1"
+# Subtest: TH3: Path traversal in campaign ID returns 404
+ok 92 - TH3: Path traversal in campaign ID returns 404
+  ---
+  duration_ms: 465.1118
+  ...
+# [2026-11-30 20:50:17.853 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/campaigns/../../etc/passwd"
+#     requestId: "da597878-2e8f-45f0-839c-b3189a0884d9"
+# [2026-11-30 20:50:17.877 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "6db96acc-65fc-4811-978f-54308d35be79"
+# [2026-11-30 20:50:17.903 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "2370dbda-1ee7-4e58-9d43-d27b5477abaf"
+# [2026-11-30 20:50:18.301 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/templates"
+#     requestId: "3235367b-597f-4abc-9677-0a4f97a3d706"
+# [2026-11-30 20:50:18.351 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/templates/395fd4a1-d8e1-4280-8b01-b8be58b7f090"
+#     requestId: "e01afe32-61de-465c-9d14-a096aa6c03d9"
+# Subtest: TH3: XSS string in template name is stored safely and not executed
+ok 93 - TH3: XSS string in template name is stored safely and not executed
+  ---
+  duration_ms: 499.6806
+  ...
+# [2026-11-30 20:50:18.387 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "73853fec-edd5-423d-942b-9cdca4045f6f"
+# [2026-11-30 20:50:18.404 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "9885eaaa-e9a4-4e8d-a5b4-6522f763d12c"
+# Subtest: TH3: Parameterized query ÔÇö no string concatenation in template fetch
+ok 94 - TH3: Parameterized query ÔÇö no string concatenation in template fetch
+  ---
+  duration_ms: 593.8131
+  ...
+# Subtest: TH3: No stack trace in any error response
+ok 95 - TH3: No stack trace in any error response
+  ---
+  duration_ms: 77.5817
+  ...
+# [2026-11-30 20:50:18.923 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/templates/00000000-0000-0000-0000%27%3B%20DROP%20TABLE%20templates%3B--"
+#     requestId: "38ad9ec2-1496-479b-87d1-d1404b908314"
+# [2026-11-30 20:50:18.928 +0500] [33mWARN[39m (20408): [36mTemplate not found.[39m
+#     code: "E_NOT_FOUND"
+#     path: "/api/v1/templates/00000000-0000-0000-0000%27%3B%20DROP%20TABLE%20templates%3B--"
+#     requestId: "38ad9ec2-1496-479b-87d1-d1404b908314"
+# [2026-11-30 20:50:18.944 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/templates"
+#     requestId: "9329d5c0-0267-42a0-90cf-6596fb7bd9ed"
+# [2026-11-30 20:50:18.977 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "c5175a2a-252a-4082-a39b-00329c7901d6"
+# [2026-11-30 20:50:18.991 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "32f1bb26-8d5b-405e-8ee8-46a0552d18cb"
+# [2026-11-30 20:50:18.994 +0500] [33mWARN[39m (20408): [36mInput validation failed.[39m
+#     code: "E_VALIDATION"
+#     path: "/api/v1/auth/login"
+#     requestId: "32f1bb26-8d5b-405e-8ee8-46a0552d18cb"
+# [2026-11-30 20:50:19.010 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "322daef1-9c52-481c-9fd2-85b0f6c31f31"
+# [2026-11-30 20:50:19.013 +0500] [33mWARN[39m (20408): [36mInput validation failed.[39m
+#     code: "E_VALIDATION"
+#     path: "/api/v1/auth/login"
+#     requestId: "322daef1-9c52-481c-9fd2-85b0f6c31f31"
+# [2026-11-30 20:50:19.028 +0500] [34mDEBUG[39m (20408): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "b06ab24d-fe24-4b49-b7a7-d6ff84325b68"
+# [2026-11-30 20:50:19.033 +0500] [33mWARN[39m (20408): [36mInput validation failed.[39m
+#     code: "E_VALIDATION"
+#     path: "/api/v1/auth/login"
+#     requestId: "b06ab24d-fe24-4b49-b7a7-d6ff84325b68"
+# [2026-11-30 20:50:16.800 +0500] [32mINFO[39m (3172): [36mDatabase opened[39m
+#     dbPath: "C:\\Users\\abuhu\\Desktop\\University\\InformationSecurity\\Project\\breachcode\\data\\test_upload_3172.db"
+# [2026-11-30 20:50:16.801 +0500] [32mINFO[39m (3172): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:16.811 +0500] [32mINFO[39m (3172): [36mMigrations complete[39m
+# [2026-11-30 20:50:18.067 +0500] [32mINFO[39m (3172): [36mRunning migrationsÔÇª[39m
+# [2026-11-30 20:50:18.068 +0500] [32mINFO[39m (3172): [36mMigrations complete[39m
+# [2026-11-30 20:50:18.476 +0500] [32mINFO[39m (3172): [36mDemo user created[39m
+#     username: "admin"
+#     role: "admin"
+# [2026-11-30 20:50:18.943 +0500] [32mINFO[39m (3172): [36mDemo user created[39m
+#     username: "operator"
+#     role: "operator"
+# [2026-11-30 20:50:19.307 +0500] [32mINFO[39m (3172): [36mDemo user created[39m
+#     username: "viewer"
+#     role: "viewer"
+# [2026-11-30 20:50:19.309 +0500] [32mINFO[39m (3172): [36mDefault rule created[39m
+#     rule_id: "urgency_language"
+# [2026-11-30 20:50:19.310 +0500] [32mINFO[39m (3172): [36mDefault rule created[39m
+#     rule_id: "generic_greeting"
+# [2026-11-30 20:50:19.311 +0500] [32mINFO[39m (3172): [36mDefault rule created[39m
+#     rule_id: "mismatched_link"
+# [2026-11-30 20:50:19.311 +0500] [32mINFO[39m (3172): [36mDefault rule created[39m
+#     rule_id: "suspicious_tld"
+# [2026-11-30 20:50:19.312 +0500] [32mINFO[39m (3172): [36mDefault rule created[39m
+#     rule_id: "sender_mismatch"
+# [2026-11-30 20:50:19.314 +0500] [32mINFO[39m (3172): [36mDefault rule created[39m
+#     rule_id: "credential_request"
+# [2026-11-30 20:50:19.315 +0500] [32mINFO[39m (3172): [36mSeed complete[39m
+# [2026-11-30 20:50:19.357 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "df27f315-a0ee-4a39-bdd1-aff7067556be"
+# [2026-11-30 20:50:19.421 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "d18f835e-73a5-4806-880c-8253cfde29ab"
+# Subtest: TH2: Non-CSV file (HTML) is rejected with E_FILE
+ok 96 - TH2: Non-CSV file (HTML) is rejected with E_FILE
+  ---
+  duration_ms: 1838.6672
+  ...
+# [2026-11-30 20:50:19.890 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "4771eb4f-5b02-4d2f-9b08-8dea90cfe323"
+# [2026-11-30 20:50:19.913 +0500] [33mWARN[39m (3172): [36mOnly CSV files are accepted.[39m
+#     code: "E_FILE"
+#     path: "/api/v1/participants/import"
+#     requestId: "4771eb4f-5b02-4d2f-9b08-8dea90cfe323"
+# [2026-11-30 20:50:19.937 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "168d7637-25fc-4de6-9742-89c01eb34378"
+# [2026-11-30 20:50:19.960 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "07676e1a-8e61-490a-bbe7-060769e53396"
+# Subtest: TH2: Oversized file (> 5MB) is rejected (T-final a)
+ok 97 - TH2: Oversized file (> 5MB) is rejected (T-final a)
+  ---
+  duration_ms: 484.0273
+  ...
+# [2026-11-30 20:50:20.311 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "9895c398-2492-4f4a-aa74-9df2cf9a0326"
+# [2026-11-30 20:50:20.403 +0500] [33mWARN[39m (3172): [36mUpload rejected[39m
+#     code: "LIMIT_FILE_SIZE"
+#     path: "/api/v1/participants/import"
+#     requestId: "9895c398-2492-4f4a-aa74-9df2cf9a0326"
+# [2026-11-30 20:50:20.420 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "e63357f6-667f-42cb-b59e-5f4e1a4198e5"
+# [2026-11-30 20:50:20.431 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "2f639ed6-e0fe-4904-bf45-9b58a6458b65"
+# Subtest: TH2: Formula prefix = in email field is rejected
+ok 98 - TH2: Formula prefix = in email field is rejected
+  ---
+  duration_ms: 355.9064
+  ...
+# [2026-11-30 20:50:20.739 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "949abb85-ee98-40bd-b969-156388f1327d"
+# [2026-11-30 20:50:20.780 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "9d18c5e3-4add-4724-8502-31244b9b28cc"
+# [2026-11-30 20:50:20.798 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "801400dd-5dc5-4bbb-95c5-96cd1f45c65b"
+# Subtest: TH2: Formula prefix + in display_name is rejected
+ok 99 - TH2: Formula prefix + in display_name is rejected
+  ---
+  duration_ms: 347.7013
+  ...
+# [2026-11-30 20:50:21.097 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "e3386ef0-8507-4b31-b005-d4b290bb842c"
+# [2026-11-30 20:50:21.122 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "657472e8-cbe8-4074-bdd2-9aa2c6bbe0de"
+# [2026-11-30 20:50:21.144 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "b0ed1fc1-e8b6-416a-9ff1-49ba32953cf7"
+# Subtest: TH2: All 4 formula prefixes (=, +, -, @) are rejected
+ok 100 - TH2: All 4 formula prefixes (=, +, -, @) are rejected
+  ---
+  duration_ms: 215.774
+  ...
+# [2026-11-30 20:50:21.321 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "2cd7e921-afd8-4131-a904-6502f1cd2e7d"
+# [2026-11-30 20:50:21.338 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "fb22b637-c010-4748-8ad2-87b3af611826"
+# [2026-11-30 20:50:21.346 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "f29b7b4f-7980-4cd2-b4f3-5bbcd82fc6a5"
+# [2026-11-30 20:50:21.499 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "d9b6aba3-a3bd-4481-aa75-0cdad89cc623"
+# Subtest: TH2: Missing consent_at field is rejected per row
+ok 101 - TH2: Missing consent_at field is rejected per row
+  ---
+  duration_ms: 182.7827
+  ...
+# [2026-11-30 20:50:21.521 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "c7957233-8d83-4adc-9454-b15f615af616"
+# [2026-11-30 20:50:21.534 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "e88ccf72-2ac7-4764-aae6-ec56b72cdf92"
+# Subtest: TH2: Invalid email format is rejected per row
+ok 102 - TH2: Invalid email format is rejected per row
+  ---
+  duration_ms: 219.7288
+  ...
+# [2026-11-30 20:50:21.718 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "3daf0ef3-a05d-45b5-b74f-8458a250ce03"
+# [2026-11-30 20:50:21.750 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "31fa7043-857b-4d99-95ae-cdeb84d3718e"
+# [2026-11-30 20:50:21.781 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "a7b712b8-12fd-404b-a997-38a389c0ad50"
+# Subtest: TH2: Import without confirm returns E_CONFIRM (T-final a)
+# [2026-11-30 20:50:22.008 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "bcf47792-2321-4a97-b1d7-b532c0dcbd4f"
+ok 103 - TH2: Import without confirm returns E_CONFIRM (T-final a)
+  ---
+  duration_ms: 283.5906
+  ...
+# [2026-11-30 20:50:22.011 +0500] [33mWARN[39m (3172): [36mBulk import requires confirm=true.[39m
+#     code: "E_CONFIRM"
+#     path: "/api/v1/participants/import"
+#     requestId: "bcf47792-2321-4a97-b1d7-b532c0dcbd4f"
+# [2026-11-30 20:50:22.029 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "GET"
+#     path: "/api/v1/health"
+#     requestId: "5b86cec3-45d0-4d36-9d5d-d87d35d6c631"
+# [2026-11-30 20:50:22.048 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/auth/login"
+#     requestId: "39dc88d9-3053-49e8-82ff-b28f3be99158"
+# Subtest: TH2: Valid CSV imports successfully (positive control)
+ok 104 - TH2: Valid CSV imports successfully (positive control)
+  ---
+  duration_ms: 253.6036
+  ...
+# [2026-11-30 20:50:22.259 +0500] [34mDEBUG[39m (3172): [36mIncoming request[39m
+#     method: "POST"
+#     path: "/api/v1/participants/import"
+#     requestId: "cf2658b1-14b5-4449-b292-d6194e79ef2f"
+# Subtest: Config loads successfully with valid env vars
+ok 105 - Config loads successfully with valid env vars
+  ---
+  duration_ms: 9.4237
+  ...
+# Subtest: createError produces correct shape
+ok 106 - createError produces correct shape
+  ---
+  duration_ms: 187.6258
+  ...
+# Subtest: createError for E_INTERNAL has status 500
+ok 107 - createError for E_INTERNAL has status 500
+  ---
+  duration_ms: 0.484
+  ...
+# Subtest: senderMismatch: PayPal name + evil domain fires
+ok 108 - senderMismatch: PayPal name + evil domain fires
+  ---
+  duration_ms: 5.2681
+  ...
+# Subtest: senderMismatch: Northwind name + northwind domain does not fire
+ok 109 - senderMismatch: Northwind name + northwind domain does not fire
+  ---
+  duration_ms: 1.0928
+  ...
+# Subtest: senderMismatch: unknown brand does not fire
+ok 110 - senderMismatch: unknown brand does not fire
+  ---
+  duration_ms: 0.6158
+  ...
+# Subtest: suspiciousTld: .xyz sender domain fires
+ok 111 - suspiciousTld: .xyz sender domain fires
+  ---
+  duration_ms: 1.7766
+  ...
+# Subtest: suspiciousTld: .local sender domain does not fire
+ok 112 - suspiciousTld: .local sender domain does not fire
+  ---
+  duration_ms: 1.0293
+  ...
+# Subtest: suspiciousTld: lookalike paypa1 domain fires
+ok 113 - suspiciousTld: lookalike paypa1 domain fires
+  ---
+  duration_ms: 0.5349
+  ...
+# Subtest: credentialRequest: "enter your password" fires
+ok 114 - credentialRequest: "enter your password" fires
+  ---
+  duration_ms: 6.2458
+  ...
+# Subtest: credentialRequest: "click to verify your account" fires
+ok 115 - credentialRequest: "click to verify your account" fires
+  ---
+  duration_ms: 2.7075
+  ...
+# Subtest: credentialRequest: normal call-to-action does not fire
+ok 116 - credentialRequest: normal call-to-action does not fire
+  ---
+  duration_ms: 1.3289
+  ...
+# Subtest: genericGreeting: "Dear Customer" fires
+ok 117 - genericGreeting: "Dear Customer" fires
+  ---
+  duration_ms: 2.4951
+  ...
+# Subtest: genericGreeting: "Dear Alice" does not fire
+ok 118 - genericGreeting: "Dear Alice" does not fire
+  ---
+  duration_ms: 2.0204
+  ...
+# Subtest: consent: active participant is permitted
+ok 119 - consent: active participant is permitted
+  ---
+  duration_ms: 0.6685
+  ...
+# Subtest: consent: opted-out participant is blocked
+ok 120 - consent: opted-out participant is blocked
+  ---
+  duration_ms: 0.6529
+  ...
+# Subtest: consent: withdrawn consent is blocked
+ok 121 - consent: withdrawn consent is blocked
+  ---
+  duration_ms: 0.673
+  ...
+# Subtest: consent: missing consent_at is blocked
+ok 122 - consent: missing consent_at is blocked
+  ---
+  duration_ms: 0.5472
+  ...
+# Subtest: consent: null participant is blocked
+ok 123 - consent: null participant is blocked
+  ---
+  duration_ms: 0.7622
+  ...
+# Subtest: filterConsented: splits permitted and blocked correctly
+ok 124 - filterConsented: splits permitted and blocked correctly
+  ---
+  duration_ms: 0.6769
+  ...
+# Subtest: eventScorer: submitted = high risk
+ok 125 - eventScorer: submitted = high risk
+  ---
+  duration_ms: 0.8011
+  ...
+# Subtest: eventScorer: reported = low risk
+ok 126 - eventScorer: reported = low risk
+  ---
+  duration_ms: 0.4199
+  ...
+# Subtest: eventScorer: worstOutcome picks submitted over opened
+ok 127 - eventScorer: worstOutcome picks submitted over opened
+  ---
+  duration_ms: 0.7856
+  ...
+# Subtest: eventScorer: worstOutcome handles empty array
+ok 128 - eventScorer: worstOutcome handles empty array
+  ---
+  duration_ms: 0.4593
+  ...
+# Subtest: prePost: lower click rate post-training = improved
+ok 129 - prePost: lower click rate post-training = improved
+  ---
+  duration_ms: 0.9376
+  ...
+# Subtest: prePost: higher click rate post-training = not improved
+ok 130 - prePost: higher click rate post-training = not improved
+  ---
+  duration_ms: 0.4304
+  ...
+# Subtest: prePost: small sample triggers warning
+ok 131 - prePost: small sample triggers warning
+  ---
+  duration_ms: 0.4226
+  ...
+# Subtest: prePost: rate() handles zero total
+ok 132 - prePost: rate() handles zero total
+  ---
+  duration_ms: 0.2675
+  ...
+# Subtest: engine: adverse template scores block with all 6 rules
+ok 133 - engine: adverse template scores block with all 6 rules
+  ---
+  duration_ms: 12.7746
+  ...
+# Subtest: engine: normal template scores allow
+ok 134 - engine: normal template scores allow
+  ---
+  duration_ms: 4.0677
+  ...
+# Subtest: engine: result always has required reproducibility fields
+ok 135 - engine: result always has required reproducibility fields
+  ---
+  duration_ms: 2.2869
+  ...
+# Subtest: engine: empty template does not throw
+ok 136 - engine: empty template does not throw
+  ---
+  duration_ms: 1.2067
+  ...
+# Subtest: engine: specific indicators named ÔÇö never just "unsafe"
+ok 137 - engine: specific indicators named ÔÇö never just "unsafe"
+  ---
+  duration_ms: 4.3555
+  ...
+# Subtest: mismatch: different domains fires
+ok 138 - mismatch: different domains fires
+  ---
+  duration_ms: 6.0225
+  ...
+# Subtest: mismatch: same domain does not fire
+ok 139 - mismatch: same domain does not fire
+  ---
+  duration_ms: 0.9404
+  ...
+# Subtest: mismatch: link text not a URL does not fire
+ok 140 - mismatch: link text not a URL does not fire
+  ---
+  duration_ms: 0.4089
+  ...
+# Subtest: mismatch: no links does not fire
+ok 141 - mismatch: no links does not fire
+  ---
+  duration_ms: 0.3801
+  ...
+# Subtest: mismatch: multiple mismatched links all reported
+ok 142 - mismatch: multiple mismatched links all reported
+  ---
+  duration_ms: 0.5849
+  ...
+# Subtest: mismatch: null html_body does not throw
+ok 143 - mismatch: null html_body does not throw
+  ---
+  duration_ms: 0.8097
+  ...
+# Subtest: mismatch: has all required output fields
+ok 144 - mismatch: has all required output fields
+  ---
+  duration_ms: 4.1844
+  ...
+# Subtest: password field is redacted
+ok 145 - password field is redacted
+  ---
+  duration_ms: 3.8353
+  ...
+# Subtest: password_hash field is redacted
+ok 146 - password_hash field is redacted
+  ---
+  duration_ms: 0.7072
+  ...
+# Subtest: token field is redacted
+ok 147 - token field is redacted
+  ---
+  duration_ms: 0.4359
+  ...
+# Subtest: secret field is redacted
+ok 148 - secret field is redacted
+  ---
+  duration_ms: 0.4388
+  ...
+# Subtest: email is partially redacted ÔÇö domain kept
+ok 149 - email is partially redacted ÔÇö domain kept
+  ---
+  duration_ms: 0.3913
+  ...
+# Subtest: non-sensitive fields are preserved
+ok 150 - non-sensitive fields are preserved
+  ---
+  duration_ms: 0.4122
+  ...
+# Subtest: nested sensitive fields are redacted
+ok 151 - nested sensitive fields are redacted
+  ---
+  duration_ms: 2.9008
+  ...
+# Subtest: redactDetail returns valid JSON string
+ok 152 - redactDetail returns valid JSON string
+  ---
+  duration_ms: 0.7402
+  ...
+# Subtest: redactDetail handles null/undefined gracefully
+ok 153 - redactDetail handles null/undefined gracefully
+  ---
+  duration_ms: 0.8325
+  ...
+# Subtest: arrays inside objects are recursively scrubbed
+ok 154 - arrays inside objects are recursively scrubbed
+  ---
+  duration_ms: 0.7162
+  ...
+# Subtest: urgency: "URGENT" in subject fires
+ok 155 - urgency: "URGENT" in subject fires
+  ---
+  duration_ms: 7.5211
+  ...
+# Subtest: urgency: "account will be suspended" fires
+ok 156 - urgency: "account will be suspended" fires
+  ---
+  duration_ms: 2.173
+  ...
+# Subtest: urgency: "action required" fires
+ok 157 - urgency: "action required" fires
+  ---
+  duration_ms: 0.5609
+  ...
+# Subtest: urgency: "within 24 hours" fires
+ok 158 - urgency: "within 24 hours" fires
+  ---
+  duration_ms: 0.8225
+  ...
+# Subtest: urgency: normal newsletter does not fire
+ok 159 - urgency: normal newsletter does not fire
+  ---
+  duration_ms: 3.0311
+  ...
+# Subtest: urgency: empty template does not fire
+ok 160 - urgency: empty template does not fire
+  ---
+  duration_ms: 0.5969
+  ...
+# Subtest: urgency: result always has required output fields
+ok 161 - urgency: result always has required output fields
+  ---
+  duration_ms: 0.6775
+  ...
+# Subtest: urgency: score equals weight when matched
+ok 162 - urgency: score equals weight when matched
+  ---
+  duration_ms: 0.8776
+  ...
+# Subtest: urgency: score is 0 when not matched
+ok 163 - urgency: score is 0 when not matched
+  ---
+  duration_ms: 0.9414
+  ...
+# Subtest: urgency: null html_body does not throw
+ok 164 - urgency: null html_body does not throw
+  ---
+  duration_ms: 1.2139
+  ...
+# Subtest: urgency: undefined fields do not throw
+ok 165 - urgency: undefined fields do not throw
+  ---
+  duration_ms: 0.836
+  ...
+1..165
+# tests 165
+# suites 0
+# pass 165
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11082.8145
