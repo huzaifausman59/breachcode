@@ -65,11 +65,11 @@ npm run report         # security engine evaluation report (FP/FN/latency)
 | P1 — Foundations | ✅ Done | Migrations, config, logger, error handler, health endpoint |
 | P2 — Auth & Audit | ✅ Done | Login/logout, sessions, RBAC, CSRF, rate limiting, lockout, hash-chained audit log |
 | P3 — Security Engine | ✅ Done | 6 detection rules, scorer, event scorer, pre/post comparison, consent policy, `npm run report` |
-| P4 — Module APIs | 🔲 Pending | FR-1 to FR-6 endpoints, mail sender, tracking routes |
-| P5 — Frontend | 🔲 Pending | Dashboard, all pages, accessibility |
-| P6 — Reports | 🔲 Pending | Sanitized CSV + HTML export, TRACEABILITY |
-| P7 — Testing | 🔲 Pending | Full test suite, security hardening |
-| P8 — Docs & Demo | 🔲 Pending | Guides, demo script, final report |
+| P4 — Module APIs | ✅ Done | FR-1 to FR-6 endpoints, mail sender, tracking routes |
+| P5 — Frontend | ✅ Done | Dashboard, all pages, accessibility |
+| P6 — Reports | ✅ Done | Sanitized CSV + HTML export, TRACEABILITY |
+| P7 — Testing | ✅ Done | 165/165 tests passing (100%) |
+| P8 — Docs & Demo | ✅ Done | All deliverables complete |
 
 ---
 

@@ -4,4 +4,3 @@ data/
 *.db
 *.db-shm
 *.db-wal
-docs/evidence/*.png
